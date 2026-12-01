@@ -494,7 +494,7 @@ NAMES.forEach((n) => {
 });
 
 const LOOKS = {
-  'Stüdyo': { g: ['#8e99b1', '#414859', '#181b24'], key: [0xfff6ea, 1.7], rim: [0xcfe0ff, 1.3], env: 0.95, expo: 1.0 },
+  'Stüdyo': { g: ['#8e99b1', '#414859', '#181b24'], key: [0xfff6ea, 1.7], rim: [0xcfe0ff, 1.3], env: 0.95, expo: 0.8 },
   'Açık stüdyo': { light: true, g: ['#f6f4f0', '#e2dfd9', '#c4c0b8'], key: [0xfff7ec, 1.5], rim: [0xffffff, 0.5], env: 0.9, expo: 1.0 },
   'Koyu stüdyo': { g: ['#444b5c', '#191c25', '#090a0e'], key: [0xfff4e4, 1.9], rim: [0xbcd6ff, 1.6], env: 0.8, expo: 1.0 },
   'Gün batımı': { g: ['#5a3a2a', '#24141a', '#0a0608'], key: [0xffb070, 3.4], rim: [0xff5d8f, 1.8], env: 0.55, expo: 1.05 },
@@ -519,7 +519,8 @@ function keyDir(deg) { const a = deg * Math.PI / 180; key.position.set(Math.sin(
 $('#sExpo').oninput = (e) => { renderer.toneMappingExposure = +e.target.value; $('#oExpo').textContent = (+e.target.value).toFixed(2); paint(e.target); };
 $('#sEnv').oninput = (e) => { scene.environmentRotation.y = e.target.value * Math.PI / 180; $('#oEnv').textContent = e.target.value + '°'; paint(e.target); };
 $('#sKey').oninput = (e) => { keyDir(+e.target.value); $('#oKey').textContent = e.target.value + '°'; paint(e.target); };
-keyDir(40); setLook('Stüdyo'); document.querySelectorAll('input[type=range]').forEach(paint);
+keyDir(40); setLook('Stüdyo');
+$('#sEnv').value = 183; $('#sEnv').oninput({ target: $('#sEnv') });      // açılış: ortam ışığı 183° document.querySelectorAll('input[type=range]').forEach(paint);
 
 /* ---------- teknik çizimler ---------- */
 const view = { s: 1, x: 0, y: 0 }, touches = new Map();
