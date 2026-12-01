@@ -207,7 +207,7 @@ floor.rotation.x = -Math.PI / 2; floor.position.y = -0.05; floor.receiveShadow =
 /* ---------- parçalar ---------- */
 const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD Z -> dünya Y
 // [pürüz, clearcoat, clearcoat pürüzü, metallik]
-const FIN = { matmetal: [0.52, 0, 0.6, 0.6], mat: [0.6, 0, 0.6, 0], saten: [0.42, 0.25, 0.4, 0], parlak: [0.16, 1, 0.08, 0], metalik: [0.3, 0.6, 0.2, 0.85] };
+const FIN = { matmetal: [0.44, 0, 0.6, 0.88], mat: [0.6, 0, 0.6, 0], saten: [0.42, 0.25, 0.4, 0], parlak: [0.16, 1, 0.08, 0], metalik: [0.3, 0.6, 0.2, 0.85] };
 const parts = {}, pick = [];
 function bin(b64, T) {
   const s = atob(b64), u = new Uint8Array(s.length);
