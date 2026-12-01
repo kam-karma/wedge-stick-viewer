@@ -121,7 +121,7 @@ html.light input[type=range]::-webkit-slider-thumb{background:#fff;box-shadow:0 
   </div>
   <div class="pane" id="p-col">
     <h4>Hazır paletler</h4><div class="sw" id="pal"></div>
-    <h4>Yüzey</h4><div class="grid" style="grid-template-columns:repeat(4,1fr)" id="fin"></div>
+    <h4>Yüzey</h4><div style="display:flex;flex-wrap:wrap;gap:8px" id="fin"></div>
     <h4>Parçalar</h4><div id="parts"></div>
   </div>
   <div class="pane" id="p-scn">
@@ -155,7 +155,7 @@ const HDRI_URL = 'data:application/octet-stream;base64,' + document.getElementBy
 const mobile = matchMedia('(max-width:720px)').matches;
 
 /* ---------- durum ---------- */
-const S = { cap: 0, capT: 0, dz: 0, dzT: 0, exp: 0, expT: 0, spin: true, caps: false, demo: null, finish: 'mat',
+const S = { cap: 0, capT: 0, dz: 0, dzT: 0, exp: 0, expT: 0, spin: true, caps: false, demo: null, finish: 'matmetal',
   swap: null, rotOff: 0, prod: 1, cart: { x: 0, z: 0, s: 1 } };
 const cuts = [
   { key: 'X', n: new THREE.Vector3(-1, 0, 0), min: -D.length / 2, max: D.length / 2, v: 0, on: false, flip: 1 },
@@ -206,7 +206,8 @@ floor.rotation.x = -Math.PI / 2; floor.position.y = -0.05; floor.receiveShadow =
 
 /* ---------- parçalar ---------- */
 const root = new THREE.Group(); root.rotation.x = -Math.PI / 2; scene.add(root);   // CAD Z -> dünya Y
-const FIN = { mat: [0.6, 0, 0.6], saten: [0.42, 0.25, 0.4], parlak: [0.16, 1, 0.08], metalik: [0.3, 0.6, 0.2] };
+// [pürüz, clearcoat, clearcoat pürüzü, metallik]
+const FIN = { matmetal: [0.52, 0, 0.6, 0.6], mat: [0.6, 0, 0.6, 0], saten: [0.42, 0.25, 0.4, 0], parlak: [0.16, 1, 0.08, 0], metalik: [0.3, 0.6, 0.2, 0.85] };
 const parts = {}, pick = [];
 function bin(b64, T) {
   const s = atob(b64), u = new Uint8Array(s.length);
@@ -252,11 +253,11 @@ NAMES.forEach((name, pi) => {
 });
 
 function applyFinish() {
-  const [r, cc, ccr] = FIN[S.finish];
+  const [r, cc, ccr, metal] = FIN[S.finish];
   NAMES.forEach((n) => {
     if (n === 'urun') return;
     const m = parts[n].mat; m.roughness = r; m.clearcoat = cc; m.clearcoatRoughness = ccr;
-    m.metalness = S.finish === 'metalik' ? 0.85 : 0;
+    m.metalness = metal;
   });
 }
 function setColor(name, hex) {
@@ -477,7 +478,7 @@ PALETTES.forEach(([title, map]) => {
   b.onclick = () => NAMES.forEach((n) => { const hex = map[n] || parts[n].base; setColor(n, hex); colorInputs[n].value = hex.toLowerCase(); });
   $('#pal').appendChild(b);
 });
-[['mat', 'Mat'], ['saten', 'Saten'], ['parlak', 'Parlak'], ['metalik', 'Metalik']].forEach(([id, title]) => {
+[['matmetal', 'Mat metalik'], ['mat', 'Mat'], ['saten', 'Saten'], ['parlak', 'Parlak'], ['metalik', 'Metalik']].forEach(([id, title]) => {
   const b = document.createElement('button'); b.className = 'btn sm' + (id === S.finish ? ' on' : ''); b.textContent = title;
   b.onclick = () => { S.finish = id; [...$('#fin').children].forEach((x) => x.classList.toggle('on', x === b)); applyFinish(); };
   $('#fin').appendChild(b);
