@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedge · Gelişmiş strateji ve ürün geliştirme raporu</title>
+<style>
+:root{
+  --surface:#fcfcfb;--card:#ffffff;--line:#e6e4df;--txt:#0b0b0b;--txt2:#52514e;--mut:#8a8880;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--track:#efeeea;
+  --good:#1d7a3e;--bad:#b3261e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--txt);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+header.top{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:10px 0 14px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--txt2);max-width:68ch;margin:0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+nav.toc a{font-size:13px;color:var(--txt2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+nav.toc a:hover{border-color:var(--txt2)}
+section{padding:44px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h2 small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:8px}
+h3{font-size:16px;margin:26px 0 4px}
+p{margin:10px 0;max-width:70ch}
+.sub{color:var(--txt2)}
+a{color:var(--s1)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile>span{display:block;font-size:13px;color:var(--txt2);margin-top:6px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;margin:18px 0}
+.fig h4{margin:0 0 2px;font-size:15px}
+.fig .note{font-size:12.5px;color:var(--txt2);margin:0 0 12px}
+.fig .src{font-size:12px;color:var(--mut);margin:10px 0 0}
+.fig .src a{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--txt2);margin:0 0 10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:10px;align-items:center;font-size:13px}
+.row .lb{color:var(--txt);overflow-wrap:anywhere;line-height:1.25}
+.row .lb em{font-style:normal;color:var(--mut);font-size:11.5px;display:block}
+.trk{position:relative;height:22px;background:linear-gradient(var(--track),var(--track)) left center/100% 1px no-repeat}
+.bar{position:absolute;top:3px;height:16px;border-radius:0 4px 4px 0;min-width:3px}
+.bar.rng{border-radius:4px}
+.val{position:absolute;top:1px;font-size:12px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:6px}
+.row:hover .lb{font-weight:600}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px;border:1px solid var(--line);color:var(--txt2);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:14px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.list h4{margin:0 0 8px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.list.do h4{color:var(--good)}.list.dont h4{color:var(--bad)}
+.list ol{margin:0;padding-left:20px}.list li{margin:7px 0;font-size:14px}
+.list li>span{color:var(--txt2);font-size:12.5px;display:block}
+.steps{display:grid;gap:10px;margin:18px 0}
+.step{display:grid;grid-template-columns:88px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step b{font-size:13px;color:var(--txt2)}
+.step h4{margin:0 0 2px;font-size:15px}.step p{margin:2px 0;font-size:13.5px;color:var(--txt2)}
+.call{border-left:3px solid var(--s2);padding:10px 16px;background:var(--card);border-radius:0 12px 12px 0;margin:18px 0}
+.gap{font-size:13px;color:var(--txt2);border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:14px 0}
+.gap b{color:var(--txt)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#0b0b0b;color:#fff;font-size:12px;line-height:1.4;padding:7px 10px;border-radius:8px;max-width:260px;opacity:0;transition:opacity .12s}
+footer{font-size:12.5px;color:var(--mut);padding:28px 0}
+.back{display:inline-block;margin:16px 0 0;font-size:13px;color:var(--txt2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card)}
+.back:hover{border-color:var(--txt2)}
+.two + .two{margin-top:14px}
+td,th{overflow-wrap:anywhere}
+.scroll table{min-width:560px}
+@media (max-width:640px){.two{grid-template-columns:1fr}.step{grid-template-columns:1fr}.row{grid-template-columns:minmax(96px,40%) 1fr}}
+@media print{nav.toc,#tip,.back{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">Wedge · Gelişmiş strateji ve ürün geliştirme · 2 Aralık 2026</div>
+  <h1>Wedge önce kanıtlar, sonra kalıba girer</h1>
+  <p class="lead">En güçlü yol hibrittir: 2027'de küçük bir kendi-marka pilotuyla dolum döngüsünü kanıtlamak, 2028'den itibaren aynı ambalajı markalara ve fasonculara "dolu, test edilmiş, etiketlenmeye hazır" paket olarak satmak. Temel senaryoda 36 ayda en yüksek nakit ihtiyacı yaklaşık 6 milyon TL, yıllık başabaş yaklaşık 9.400 settir; kötümser senaryoda model hiç başabaşa gelmez. Bu yüzden çelik kalıp kararı ölçülmüş dolum oranına bağlanmalıdır.</p>
+  <nav class="toc">
+    <a href="#s1">1 Ne değişti</a><a href="#s2">2 Konumlandırma</a><a href="#s3">3 İş modeli</a><a href="#s4">4 Ürün yol haritası</a><a href="#s5">5 Fikri mülkiyet</a><a href="#s6">6 Tedarik ve vergi</a><a href="#s7">7 Pazara giriş</a><a href="#s8">8 İhracat ve B2B</a><a href="#s9">9 Finansman</a><a href="#s10">10 Kapılar ve 90 gün</a><a href="#s11">11 Riskler</a><a href="#sonuc">Sonuç</a>
+  </nav>
+</header>
+<a class="back" href="../">← İlk rapor: pazar araştırması</a>
+
+<section id="okuma">
+  <h2><small>Okuma anahtarı</small>Sayıları nasıl okumalı</h2>
+  <p class="sub"><span class="tag">Ö</span> ölçülmüş veri (resmî metin, şirket açıklaması, liste fiyatı, perakende takibi). <span class="tag">Y</span> yayıncı, tedarikçi ya da sektör tahmini. <span class="tag">B</span> bizim hesabımız ya da tahminimiz. "Boşluk" kaynak bulunamayan noktadır. Kur: 1 USD = 50,75 TL, 1 EUR = 55,38 TL (TCMB, 01.12.2026).</p>
+  <p class="sub">Hiçbir tedarikçi aranmadı; firma yetenekleri kendi sayfalarındaki beyanlardır. <b>Bu rapor hukuki, mali ya da vergi danışmanlığı değildir:</b> patent ve marka için patent vekili, vergi ve teşvikler için mali müşavir ve gümrük müşaviri, kozmetik mevzuatı için güvenlilik değerlendiricisi görüşü alınmalıdır.</p>
+  <p class="sub">Rapor herkese açık olduğu için dolum arayüzünün Wedge'e özgü geometrisi bilerek yazılmamıştır; yalnızca yayımlanmış rakip ve patent bilgisine dayalı genel mimari seçenekleri anlatılır.</p>
+</section>
+
+<section id="s1">
+  <h2><small>1 · İlk rapordan bu yana</small>Dört düzeltme, üç teyit</h2>
+  <p>"2027'de kanıtla, 2028'de kazan" sırası geçerli. Değişen, sayılar ve varlık tanımı: vergi yükü artık modelin içinde, kalıp için ilk kez Türkiye kaynaklı bir çapa var, rakip ambalajlar netleşti ve kamuya açıklama saatleri başlattı.</p>
+  <div class="tiles">
+    <div class="tile"><b>~%31</b><span><b style="display:inline;font-size:13px">Vergi.</b> %20 KDV + %20 ÖTV raf fiyatından alınan pay. "Markaya kalan" %55–70'ten %43–60'a iner. <span class="tag">Ö</span> oran <span class="tag">B</span> pay</span></div>
+    <div class="tile"><b style="font-size:20px">400.000–1.200.000 TL</b><span><b style="display:inline;font-size:13px">Kalıp.</b> Sekiz basit kalıp için tek Türk çapası (yaklaşık 7.900–23.600 USD). İlk tahmin 24.000–64.000 USD idi. Teklifle sınanmalı. <span class="tag">Y</span> <span class="tag">B</span></span></div>
+    <div class="tile"><b style="font-size:20px">Katalog ürünü</b><span><b style="display:inline;font-size:13px">Rekabet.</b> Doldurulabilir tek malzemeli PP stick Quadpack, Cosmogen &amp; Asquan, Berry/Amcor ve Induplast kataloglarında standart. <span class="tag">Ö</span></span></div>
+    <div class="tile"><b>02.12.2027</b><span><b style="display:inline;font-size:13px">Fikri mülkiyet.</b> Tasarım tescili Türkiye, AB, İngiltere ve ABD'de bu tarihe kadar alınabilir. Çin tasarımı ve gösterilen özellikler için Avrupa patenti kapandı. <span class="tag">Ö</span> kural <span class="tag">B</span> yorum</span></div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Konu</th><th>İlk rapor</th><th>Yeni bulgu</th><th>Etki</th><th>Tür</th></tr>
+    <tr><td><b>ÖTV</b></td><td>Modelde yok</td><td>GTİP 33.04 için %20; imalatçı ya da ithalatçı aşamasında bir kez (<a href="https://www.lexpera.com.tr/resmi-gazete/metin/4760-sayili-ozel-tuketim-vergisi-kanunu-na-ekli-iv-sayili-listede-yer-alan-bazi-mallarda-uygulanan-1">Karar 2005/9795</a>)</td><td>Vergiler raf fiyatının ~%31'i</td><td>Ö, B</td></tr>
+    <tr><td><b>Kalıp (8 parça)</b></td><td>24.000–64.000 USD (Çin çapası)</td><td>Türkiye: basit tek gözlü kalıp 50.000–150.000 TL; 8 kalıp 400.000–1.200.000 TL (<a href="https://www.pikselfasonenjeksiyon.com/blog-kalip-fiyatlari.html">Piksel, 2026</a>)</td><td>Taban üçte bire iner; teklif şart</td><td>Y, B</td></tr>
+    <tr><td><b>Rakip ambalaj</b></td><td>Yalnız Cosmogen (Firn)</td><td>Quadpack, Berry/Amcor (15–75 ml), Induplast (50 cc), Amcor–Decathlon (<a href="https://packagingsolutions.amcor.com/en/product/product-item/1575ml-exclusive-refill-13940786/13981294">Amcor</a>, <a href="https://cosmeticsbusiness.com/majestick-refillable-induplast-s-first-refillable-stick-179516">Cosmetics Business</a>)</td><td>"Doldurulabilir" tek başına fark değil</td><td>Ö</td></tr>
+    <tr><td><b>Patent</b></td><td>"Cosmogen patentini incele"</td><td>Cosmogen numarası hâlâ bulunamadı; Estée Lauder, Unilever, Samhwa aileleri okundu (<a href="https://data.epo.org/publication-server/rest/v1.2/patents/EP4312658NWA1/document.html">EP4312658</a>)</td><td>Risk haritası çizilebilir</td><td>Ö</td></tr>
+    <tr><td><b>Kamuya açıklama</b></td><td>"Göstermeden önce tescil et"</td><td>2 Aralık 2026'da açıklandı (<a href="https://eur-lex.europa.eu/eli/reg/2002/6/2013-07-01/eng">Tüzük 6/2002</a>, <a href="https://www.mewburn.com/law-practice-library/grace-periods-for-disclosure-of-a-design-before-applying-for-a-registered-design-right">Mewburn Ellis</a>)</td><td>12 aylık hoşgörü süresi; Çin tasarımı ve EPO patenti kaybı</td><td>Ö, B</td></tr>
+    <tr><td><b>KOSGEB</b></td><td>2,25 mn TL, kaynaklar çelişkili</td><td>2.250.000 TL, <b>geri ödemeli</b>, %80, kalıp dahil (<a href="https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf">Yönerge Rev.16</a>)</td><td>Hibe değil faizsiz borç</td><td>Ö</td></tr>
+    <tr><td><b>TÜBİTAK BiGG</b></td><td>Kaynak olarak sayıldı</td><td>Başka şirkette ortak olan kurucu başvuramaz (<a href="https://tubitak.gov.tr/sites/default/files/2026-09/1812-2026-2_Cagri_Duyurusu_v2.pdf">1812-2026-2</a>)</td><td>Stüdyo sahibi için kapalı</td><td>Ö</td></tr>
+    <tr><td><b>Kitle fonlaması</b></td><td>Doğrulama aracı</td><td>Kickstarter Türkiye'den açılamıyor (25 ülke) (<a href="https://help.kickstarter.com/en-us/articles/16236650-who-can-use-kickstarter">Kickstarter</a>)</td><td>Ön talep kendi sitede</td><td>Ö</td></tr>
+    <tr><td><b>Zincir koşulları</b></td><td>Boşluk</td><td>Rafa giriş maliyeti ürün fiyatının %100'ünü aşıyor; vade 150 güne kadar (<a href="https://www.forbes.com.tr/dergi/sinoz-u-1-milyar-tl-ciroya-tasiyan-yasin-corekci-rotayi-ihracata-cevirdi">Forbes Türkiye, 02.10.2025</a>)</td><td>Zincir ikinci aşama</td><td>Y</td></tr>
+    <tr><td><b>Stick dozu</b></td><td>"En az dört geçiş"</td><td>Ölçülen stick uygulaması 0,35 mg/cm² (hedef 2 mg/cm²) (<a href="https://pubmed.ncbi.nlm.nih.gov/25771707/">PubMed 25771707</a>)</td><td>Sayılabilir doz gerçek bir fark</td><td>Ö</td></tr>
+  </table></div>
+  <p><b>Üç teyit.</b> Yerel dolum, Çin'den bitmiş ürün ithalinden vergi açısından avantajlı. Pazaryeri ve kendi site önce, zincir sonra. Lisans geliri tek başına küçük.</p>
+</section>
+
+<section id="s2">
+  <h2><small>2 · Konumlandırma</small>Satılan dolum değil, "üstünde taşınan, dozu sayılan" SPF</h2>
+  <p>Ölçek kazanmış hiçbir güneş markası ambalajla öne çıkmadı. Wedge için dürüst vaat: stick taban koruma değil, yenileme aracıdır. Yeniden sürme her yerde zayıf: Yeni Zelanda'da yalnızca %13 iki saatte bir yeniliyor <span class="tag">Ö</span>. Çözülen sorun bu.</p>
+  <div class="fig"><h4>Segment büyüklükleri, Türkiye</h4><p class="note">Bin. Birimler farklıdır (katılımcı, ziyaret, tekne, öğrenci, giriş, kurye); çubuklar yalnızca ölçek fikri verir. Sıralamayı büyüklük değil erişilebilirlik belirler. Veriler <span class="tag">Ö</span>, öncelik <span class="tag">B</span>.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>1. öncelik</span><span><i style="background:var(--s1)"></i>2.–4. öncelik</span></div>
+    <div class="bars" id="c-segment"></div>
+    <p class="src">Kaynak: <a href="https://www.hurriyetdailynews.com/48th-istanbul-marathon-begins-with-nearly-46-000-participants-228864">Hürriyet Daily News</a>, <a href="https://uzmanpara.milliyet.com.tr/uzmanpara/erciyeste-rekor-sezon-3-3-milyon-ziyaretci-250-milyon-dolarlik-katki-7629895">Milliyet</a>, <a href="https://www.dha.com.tr/foto-galeri/beyaz-cennet-2025te-1-milyon-359-bin-543-tatilciyi-agirladi-2795964">DHA</a>, <a href="https://hurriyetdailynews.com/turkiye-needs-to-invest-more-in-marinas-to-boost-capacity-184067">HDN (marina)</a>, <a href="https://meb.gov.tr/2025-2026-orgun-egitim-istatistikleri-aciklandi/haber/42058/tr">MEB</a>, <a href="https://www.dailysabah.com/business/tourism/turkiye-tops-2025-tourism-revenue-target-foreign-arrivals-hit-record">Daily Sabah</a>, <a href="https://www.karar.com/guncel-haberler/turkiyede-kac-motokurye-var-belgeli-motokurye-sayisi-kac-e-ticaret-2062133">Karar</a>.</p></div>
+  <p>Koşucular, yelkenciler ve kayakçılar tarihli etkinliklerde ve kulüplerde toplanır; numune ve klips kullanımı burada ucuz sınanır. Ebeveynler en büyük havuzdur ama çocuk formülü ve daha düşük fiyat ister. Kuryeler 990 TL üstü perakendeye değil, işveren ya da platform üzerinden B2B'ye uygundur. Erkek kullanıcı çapraz bir fırsattır: ABD'de günlük SPF kullanımı erkekte %6, kadında %18 <span class="tag">Ö</span>.</p>
+
+  <h3>SWOT</h3>
+  <div class="two">
+    <div class="list do"><h4>Güçlü</h4><ol>
+      <li>30 ml<span>Türkiye rafındaki 74 stick'in neredeyse tamamı 8–25 g. <span class="tag">Ö</span></span></li>
+      <li>Tık başına doz<span>Uygulanan miktar sayılabilir. <span class="tag">B</span></span></li>
+      <li>Tek malzeme PP; tedarik ve dolum İstanbul'da <span class="tag">Y</span></li></ol></div>
+    <div class="list dont"><h4>Zayıf</h4><ol>
+      <li>Marka, formül, fabrika, satış verisi yok <span class="tag">Ö</span></li>
+      <li>44 × 22 mm kesit ayıklama eleğinden düşebilir <span class="tag">Ö</span></li>
+      <li>Tasarım 2 Aralık 2026'da açıklandı; Çin'de korunamaz <span class="tag">B</span></li></ol></div>
+  </div>
+  <div class="two">
+    <div class="list do"><h4>Fırsat</h4><ol>
+      <li>Sahte ürün kaygısı<span>419 sahte kozmetik tespit edildi. <span class="tag">Ö</span></span></li>
+      <li>Kış sezonu<span>İki kayak merkezinde 4,7 milyon ziyaret. <span class="tag">Ö</span></span></li>
+      <li>Tasarımcı şirketi desteği: %50, 4 yıl <span class="tag">Ö</span></li></ol></div>
+    <div class="list dont"><h4>Tehdit</h4><ol>
+      <li>Katalog rakipleri %56–62 plastik tasarrufu beyan ediyor <span class="tag">Y</span></li>
+      <li>Yerli fiyat çapası 16–42 TL/g <span class="tag">Ö</span></li>
+      <li>SPF iddiasının tutmaması<span>Bir ürün 8 testte SPF 4–64 arası çıktı. <span class="tag">Ö</span></span></li></ol></div>
+  </div>
+  <p class="sub" style="font-size:12.5px">SWOT kaynakları: <a href="https://www.dermoeczanem.com/stick-gunes-kremi">Dermoeczanem, 02.12.2026</a>, <a href="https://darkozmetik.com/pages/stick-urun-imalat-ve-dolum">Dar Kozmetik</a>, <a href="https://plasticsrecycling.org/staging/images/Design-Guidance-Tests/APR-RES-SORT-3-size-sortation-resource.pdf">APR</a>, <a href="https://www.turkiyegazetesi.com.tr/saglik/saglik-bakanligi-tespit-etti-419-kozmetik-urunu-sahte-1131034">Türkiye Gazetesi</a>, <a href="https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf">5973 sayılı Karar</a>, <a href="https://www.packagingeurope.com/berry-and-la-rosee-collaborate-on-deodorant-refill-solution.md">Packaging Europe</a>, <a href="https://www.sbs.com.au/news/article/ultra-violettes-lean-screen-sunscreen-removed-from-shelves/xufwv9n7j">SBS News</a>.</p>
+
+  <h3>Mesaj sırası</h3>
+  <p>Çevre başlık değil kanıttır: Fransa'da 2.251 kadınla yapılan ankette %63, fiyat farkı olursa daha çok dolum alacağını söyledi; ABD kanıtı asıl itici gücün kolaylık olduğunu söylüyor.</p>
+  <div class="scroll"><table>
+    <tr><th>Sıra</th><th>Mesaj</th><th>Kanıt</th><th>Kaçınılacak ifade</th></tr>
+    <tr><td>1</td><td>"Hep yanında: tek elle yenile, SPF 50+"</td><td>Yenileme oranı %13–30</td><td>"Tüm gün koruma", "sunblock", "%100 koruma" (<a href="https://eur-lex.europa.eu/eli/reco/2006/647/oj/eng">2006/647/AT</a>)</td></tr>
+    <tr><td>2</td><td>"Dozu say: yüz için 3 tık"</td><td>Stick 0,35 mg/cm² uygulanıyor</td><td>"Kremin yerini alır"</td></tr>
+    <tr><td>3</td><td>"Alet gibi tasarlandı: cebe girer, çantaya asılır"</td><td>Karabinalı güneş kremi yerleşik bir promosyon kategorisi</td><td>Karabina için yük taşıma vaadi</td></tr>
+    <tr><td>4</td><td>"Dolum %42 ucuz, X g daha az plastik"</td><td>%63 fiyat farkı ister</td><td>"Çevre dostu", "yeşil" (<a href="https://www.europarl.europa.eu/legislative-train/theme-a-european-green-deal/file-consumers-in-the-green-transition">AB 2024/825</a>)</td></tr>
+    <tr><td>5</td><td>"Test dosyası açık: laboratuvar, tarih, parti"</td><td>Çok laboratuvarlı test sayfası örneği (<a href="https://nakedsundays.com/pages/spf-testing">Naked Sundays</a>)</td><td>Etkileyici üzerinden hekim ya da eczacı tavsiyesi</td></tr>
+  </table></div>
+
+  <div class="fig"><h4>Fiyat merdiveni</h4><p class="note">Wedge: model fiyatı, TL/ml <span class="tag">B</span>. Karşılaştırma satırları TL/g, 02.12.2026 raf fiyatı <span class="tag">Ö</span>. Fiyatlar KDV dahil.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Wedge (TL/ml)</span><span><i style="background:var(--s1)"></i>Piyasa karşılaştırması (TL/g)</span></div>
+    <div class="bars" id="c-fiyat"></div>
+    <p class="src">Karşılaştırma kaynağı: <a href="https://www.dermoeczanem.com/stick-gunes-kremi">Dermoeczanem</a>, 02.12.2026. Mevsimsellik: <a href="https://nielseniq.com/global/en/insights/report/2026/sun-care-category-spotlight/">NielsenIQ</a>.</p></div>
+  <p>Aralıklar ilk rapordakiyle aynı (set 990–1.290 TL, dolum 590–790 TL); yeni olan paketler. Tek dolumda kargo ve komisyon payı yüksek kaldığı için paketler sepeti büyütür. Aylık abonelik yerine sezon paketi önerilir: Avrupa'da ikinci ve üçüncü çeyrek yıllık değerin dörtte üçünden fazlası.</p>
+  <p><b>"Wedge" adı iki risk taşır.</b> İngilizcede üçgen makyaj süngerinin yaygın adıdır ve ambalajın biçimini de tarif eder; tanımlayıcı sayılıp reddedilebilir ya da zayıf koruma alabilir. Öneri: "Wedge" proje ve ambalaj adı olarak kalsın; tüketici markası vekil araştırmasından sonra seçilsin.</p>
+  <div class="gap"><b>Boşluk:</b> Branş bazında lisanslı sporcu, açık havada çalışan sayısı, Türkiye'de yeniden sürme anketi, Google Trends mevsim eğrisi. TÜRKPATENT, EUIPO, TMview ve WIPO sicilleri sorgulanamadı; adın boş olup olmadığı bilinmiyor.</div>
+</section>
+
+<section id="s3">
+  <h2><small>3 · İş modeli</small>Kendi marka kanıt üretir, B2B değeri taşır</h2>
+  <p>Tek başına hiçbir model yeterli değil. Lisans sermaye istemez ama küçüktür; zincir perakende sermaye ister. Müşterisiz bir ambalaj tasarımı satın alma hedefi değil, lisans ve tedarik varlığıdır.</p>
+  <div class="fig"><h4>İş modeli ağırlıklı puanları</h4><p class="note">1 kötü, 5 iyi. Ağırlıklar: sermaye %20, gelire süre %15, marj %20, FM kaldıracı %15, stüdyoya uygunluk %15, risk %15. Puanlar bizim yargımız <span class="tag">B</span>.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Hibrit yolun ilk iki adımı</span><span><i style="background:var(--s1)"></i>Diğer modeller</span></div>
+    <div class="bars" id="c-model"></div>
+    <p class="src">Dayanak: tasarım lisanslarında tipik oran fabrika fiyatının %2–5'i (<a href="https://www.iconeye.com/back-issues/designers-are-poor-icon-034-april-2006">ICON</a>); Sephora ve Ulta'dan 120'den fazla marka çıktı (<a href="https://orbit.beautyindependent.com/article/hello-sunday-decided-leave-sephora-us-two-years-after-launching">Beauty Independent</a>).</p></div>
+  <div class="tiles">
+    <div class="tile"><b style="font-size:20px">18.000–30.000 EUR</b><span>0,60–1,00 EUR'luk ambalajda %3 telifin bir milyon adetteki tutarı. <span class="tag">B</span></span></div>
+    <div class="tile"><b>%2–5</b><span>Tasarım lisanslarında tipik telif (fabrika fiyatı üzerinden); çoğu zaman avans yok. <span class="tag">Y</span></span></div>
+    <div class="tile"><b>120+</b><span>2025 başı ile 2026 ortası arasında Sephora ve Ulta'dan çıkan marka. <span class="tag">Ö</span></span></div>
+  </div>
+  <h3>Önerilen hibrit yol</h3>
+  <div class="steps">
+    <div class="step"><b>2027</b><div><h4>Kendi markayla küçük pilot</h4><p>Amaç kâr değil; dolum oranı ve şikâyet verisi.</p></div></div>
+    <div class="step"><b>2028</b><div><h4>"Anahtar teslim" paket</h4><p>Aynı ambalaj, test edilmiş formül ve adı belli bir fasoncuyla markalara sunulur. Ticari basın stick formatının turnkey tekliflerde öne çıktığını yazıyor (<a href="https://www.beautypackaging.com/in-demand-turnkey-solutions/">Beauty Packaging</a>).</p></div></div>
+    <div class="step"><b>2029</b><div><h4>Çok gözlü kalıp ve münhasırlık</h4><p>Hacim oluşursa; bölge ya da kategori bazlı münhasırlık. Zincir perakende, tekrar alım kanıtlanmadan açılmaz.</p></div></div>
+  </div>
+  <p>En yakın örnek AeroFlexx'in dolum formatını Aveda'ya tedarik etmesi (<a href="https://www.elcompanies.com/en/news-and-media/newsroom/press-releases/2026/02-26-2026">Estée Lauder Companies, 26.02.2026</a>).</p>
+  <div class="gap"><b>Boşluk:</b> Kozmetik ambalaj lisanslarında telif ve münhasırlık bedelleri yayımlanmıyor.</div>
+</section>
+
+<section id="s4">
+  <h2><small>4 · Ürün yol haritası</small>V1 sızdırmaz ve dolum hattına uygun, V2 hafif, V3 akıllı</h2>
+  <p>Belgelenen bütün doldurulabilir stick'lerde değiştirilen parça, ürünü taşıyan bir kartuş ya da kılıftır. Üç genel mimari var ve hepsinde ödün var. Hangi seçeneğin hangi somut çözümle uygulanacağı bu raporda yazılmamıştır; karar rakip numunelerin sökümü ve serbestlik görüşünden sonra verilir.</p>
+  <div class="scroll"><table>
+    <tr><th>Genel mimari</th><th>Yayımlanmış örnek</th><th>Artısı</th><th>Eksisi</th></tr>
+    <tr><td><b>A. Tam kartuş</b><br><span class="sub">mekanizma dolumla birlikte gelir</span></td><td>By Humankind patenti, süresi doldu (<a href="https://patents.google.com/patent/US10743636B2/en">US10743636</a>); Estée Lauder ailesi (<a href="https://patents.google.com/patent/US11800920B2/en">US11800920</a>)</td><td>Kullanıcı için en temiz; standart hatta dolar</td><td>Dolum başına en çok plastik</td></tr>
+    <tr><td><b>B. Kılıf + taşıyıcı</b><br><span class="sub">mekanizma gövdede kalır</span></td><td>Samhwa güneş dolumu (<a href="https://patents.google.com/patent/KR102760425B1/en">KR102760425</a>); eski örnek <a href="https://patents.google.com/patent/US5505041">US5505041</a></td><td>Daha az plastik; hassas parçalar kalıcı</td><td>Geri sarma, kalıntı, hizalama hataları</td></tr>
+    <tr><td><b>C. Çıplak ya da kâğıt sargılı çubuk</b></td><td>Ecoalf, itmeli ve vidasız (<a href="https://ecoalf.com/en/products/everywhere-sun-stick-spf30-refill">Ecoalf</a>); Wild bambu hamuru</td><td>En az plastik</td><td>Hijyen, kırılma, ısıda yumuşama, yağ lekesi</td></tr>
+  </table></div>
+  <p class="sub">Örnekler <span class="tag">Ö</span>, ödünler <span class="tag">B</span>. Tüketici markalarının yardım sayfaları gerçek sorunları gösterir: Fussy'de dolumdan önce yaklaşık 50 tur geri sarma (<a href="https://getfussy.gorgias.help/en-US/how-do-i-load-my-deodorant-into-the-case-368711">Fussy</a>); Wild'da dipte kalan ürün (<a href="https://wearewild.com/b/what-to-do-with-the-end-of-your-refill">Wild</a>).</p>
+  <div class="steps">
+    <div class="step"><b>V1 · 2027 pilotu</b><div><h4>Sızdırmazlık ve dolum hattı uyumu</h4><p>Saf PP; fasoncunun hazır formülü; kabartma tık rehberi; dolumda lazer parti kodu ve karekod. <span class="tag">B</span></p><p><b>Kanıtlanacak:</b> sızdırmazlık, dolum hattı uyumu, dolum oranı.</p></div></div>
+    <div class="step"><b>V2 · 2028 lansmanı</b><div><h4>Daha hafif dolum</h4><p>Temas etmeyen parçalarda geri dönüştürülmüş PP; görünür doz işareti; iade yolu; güneş sonrası kartuş. <span class="tag">B</span></p><p><b>Kanıtlanacak:</b> dolum başına ölçülmüş plastik tasarrufu; RecyClass sınıfı.</p></div></div>
+    <div class="step"><b>V3 · 2029+</b><div><h4>Akıllı ve açık</h4><p>İsteğe bağlı NFC (yalnız kalıcı gövdede); UV'ye duyarlı hatırlatıcı; açık arayüz ya da lisans; çocuk ve spor formülleri. <span class="tag">B</span></p><p><b>Kanıtlanacak:</b> B2B müşteri; AB uyumu.</p></div></div>
+  </div>
+
+  <h3>Dozaj: tık, kullanıcının sayabildiği tek birim</h3>
+  <div class="tiles">
+    <div class="tile"><b>~0,26 ml</b><span>Bir tıkta ilerleyen hacim (tasarım verisinden hesap). <span class="tag">B</span></span></div>
+    <div class="tile"><b>≈ 3 tık</b><span>Tam yüz dozu: 2 mg/cm² için 0,76 g <span class="tag">Ö</span>; tık karşılığı <span class="tag">B</span></span></div>
+    <div class="tile"><b>~39</b><span>30 ml'deki yüz dozu sayısı. <span class="tag">B</span></span></div>
+    <div class="tile"><b style="font-size:20px">Boşluk</b><span>Tık başına cilde geçen gerçek gram. Tartımla ölçülecek.</span></div>
+  </div>
+  <div class="fig"><h4>Gerçekte ne kadar sürülüyor?</h4><p class="note">mg/cm², 52 kişilik kullanım çalışması, geometrik ortalama <span class="tag">Ö</span>. Stick kayıtlardaki en az sürülen form.</p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Stick</span><span><i style="background:var(--s1)"></i>Diğer formlar</span><span><i style="background:var(--s3)"></i>Test hedefi</span></div>
+    <div class="bars" id="c-doz"></div>
+    <p class="src">Kaynak: <a href="https://pubmed.ncbi.nlm.nih.gov/25771707/">PubMed 25771707</a>; 0,76 g yüz dozu: <a href="https://labmuffin.com/how-to-apply-sunscreen-stick/">Lab Muffin</a>; "dört geçiş" önerisi: <a href="https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-use-stick-spray-sunscreens">AAD</a>.</p></div>
+  <p>Dürüst talimat "N geçiş" değil, "N tık çıkar ve bölgeye tamamını sür"dür. Tık çubuğu ilerletir ama ilerleyen kısmın cilde geçtiğini garanti etmez; iddia tartımla doğrulanmadan ambalaja yazılmamalı. Ürün yüz, boyun, el ve yenileme içindir. Tık sayacı ya da doz göstergesi olan bir güneş stick'i bulunamadı; patent taraması yapılmadığı için yokluk kanıtlanmış değildir.</p>
+
+  <h3>Malzeme ve ısı: asıl sınav park hâlindeki araba</h3>
+  <div class="tiles">
+    <div class="tile"><b>69 °C</b><span>Güneşte bir saat kalan arabada ön panel ortalaması; bazı ölçümlerde 74 °C'nin üstü. <span class="tag">Ö</span></span></div>
+    <div class="tile"><b>~74 °C</b><span>Bir PP stick tüpü için tedarikçinin önerdiği dolum sıcaklığı. <span class="tag">Y</span></span></div>
+    <div class="tile"><b>%70</b><span>Ineos'un Ocak 2026'da çıkardığı kozmetik sınıfı PP'deki geri dönüştürülmüş içerik. <span class="tag">Ö</span></span></div>
+  </div>
+  <p>Bu sıcaklıkta mum bazlı çubuk ambalajdan önce yumuşar; ambalajın işi içeriği tutmaktır. Yağda çözünen UV filtreleri poliolefinlere geçer (veri polietilen için); gerçek parçada test önerilir. Güneş ürünü ciltte kaldığı için en sıkı CosPaTox koşulları geçerlidir; geri dönüştürülmüş PP önce ürüne değmeyen parçalarda kullanılmalı.</p>
+  <p class="sub" style="font-size:12.5px">Kaynak: <a href="https://news.asu.edu/20180516-discoveries-asu-study-hot-cars-can-hit-deadly-temperatures-within-one-hour">Arizona State University</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5489936">Pharmaceutics 2017</a>, <a href="https://www.lyondellbasell.com/globalassets/documents/polymers-technical-literature/tech-topic-chemical-resistance-of-polypropylene.pdf">LyondellBasell</a>, <a href="https://www.berlinpackaging.com/insights/deodorant-packaging-guide/">Berlin Packaging</a>, <a href="https://resource-recycling.com/plastics/2026/01/27/ineos-launches-r-pp-for-cosmetics-packaging/">Resource Recycling</a>, <a href="https://borealisgroup.com/news/philip-knapen-explains-cospatoxs-new-guidelines-for-using-post-consumer-recyclate-pcr-in-cosmetics-packaging">Borealis</a>.</p>
+
+  <h3>Geri dönüştürülebilirlik: sorun malzeme değil, boyut ve renk</h3>
+  <div class="scroll"><table>
+    <tr><th>Kural</th><th>Eşik <span class="tag">Ö</span></th><th>Wedge'e etkisi <span class="tag">B</span></th></tr>
+    <tr><td><b>RecyClass boyut</b></td><td>Sıkıştırılmış hâli ≤5 cm: sınırlı; ≤2 cm: uyumsuz</td><td>100 mm gövde büyük olasılıkla geçer; ayrılan küçük parçalar ve dolum risk altında</td></tr>
+    <tr><td><b>APR boyut</b></td><td>İki boyutu 2 inçten (51 mm) küçük ürünler elekten düşer</td><td>44 ve 22 mm: doğrudan risk</td></tr>
+    <tr><td><b>Renk</b></td><td>Doğal ve beyaz tam uyumlu; açık renk sınırlı; siyah ve koyu uyumsuz</td><td>Koyu ve mat siyah palet uyumsuz</td></tr>
+    <tr><td><b>Bileşim sınıfı</b></td><td>A ≥%95 PP/PE; B ≥%80; C ≥%70</td><td>Tam PP ile A hedeflenebilir</td></tr>
+    <tr><td><b>Boşaltılabilirlik</b></td><td>Kalan ürün ≤%5 (A), ≤%10 (B)</td><td>Dipte kalan ürün tasarım ölçütü</td></tr>
+    <tr><td><b>Baskı</b></td><td>Lazer ve tarih baskısı uyumlu; metalize ve sökülmeyen etiket uyumsuz</td><td>Etiket yerine lazer ve kabartma</td></tr>
+    <tr><td><b>AB PPWR</b></td><td>Tasarım kuralları 01.01.2028'e kadar; 2030'dan itibaren asgari sınıfın altı pazara giremez (ikincil özet)</td><td>AB ihracatı için A ya da B</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:12.5px">Kaynak: <a href="https://recyclass.eu/wp-content/uploads/2026/04/RecyClass-DfR-Guidelines-Natural-and-white-PP-containers.pdf">RecyClass, Mart 2026</a>, <a href="https://plasticsrecycling.org/staging/images/Design-Guidance-Tests/APR-RES-SORT-3-size-sortation-resource.pdf">APR</a>, <a href="https://www.lw.com/en/insights/european-packaging-and-packaging-waste-regulation-summary-of-provisions-and-new-guidance">Latham &amp; Watkins</a>.</p>
+  <p>Savunulabilir ifade: "tek malzeme PP, geri dönüşüm için tasarlandı, küçük parçalar için iade yolu var". "Her yerde geri dönüştürülebilir" denmemeli. Dolum iddiası kütle hesabıyla kurulur: tam ambalaj M, dolum m, eşdeğer tek kullanımlık stick S gram ise başabaş dolum sayısı (M − S) / (S − m) <span class="tag">B</span>. Gram, kalıcı gövdeden değil dolumdan düşürülmeli.</p>
+  <p><b>Etiket.</b> Kalıcı gövde parti numarası, içerik listesi ya da son kullanma tarihi taşımaz; dolum kendi başına bir kozmetik üründür ve zorunlu bilgiyi kendisi taşır. Tekil karekod adet başına &lt;0,01–0,03 EUR <span class="tag">B</span>; NFC (NTAG213) 1.000 adet liste fiyatıyla 0,50 USD <span class="tag">Ö</span> ve yalnız kalıcı gövdede. Dijital ürün pasaportu 2026'da kozmetik için zorunluluk değil, farklılaşma.</p>
+
+  <h3>Test planı</h3>
+  <p>Stick ambalajına özel standart yok; kabul hedefleri bizim önerimizdir <span class="tag">B</span> ve kullanıcı testi ile laboratuvar teklifleriyle değiştirilmelidir.</p>
+  <div class="scroll"><table>
+    <tr><th>Test</th><th>Yöntem ya da referans</th><th>Kabul hedefi</th><th>Tür</th></tr>
+    <tr><td>SPF, in vivo</td><td>ISO 24444</td><td>"50+" için ölçüm ≥60 (birincil metinden teyit edilmeli); iki bağımsız laboratuvar</td><td>B</td></tr>
+    <tr><td>UVA</td><td>ISO 24443</td><td>UVA koruması ≥ SPF'nin 1/3'ü; kritik dalga boyu ≥370 nm</td><td>Ö</td></tr>
+    <tr><td>Stabilite ve ambalaj uyumu</td><td>40/45/50 °C, 4–12 hafta</td><td>Filtre %90–110; ağırlık kaybı ve ölçü değişimi sınır içinde</td><td>B</td></tr>
+    <tr><td>Sıcak araba</td><td>70 °C, 6 saat, yan ve baş aşağı</td><td>Sızıntı yok; soğuyunca mekanizma çalışır, çubuk yerinde</td><td>B</td></tr>
+    <tr><td>Isıl döngü</td><td>−10 °C / 45 °C, 5 döngü</td><td>Çatlak, terleme, kopma yok</td><td>B</td></tr>
+    <tr><td>Düşürme</td><td>1,0–1,5 m, beton, 5 °C ve 40 °C</td><td>Çatlak yok; mekanizma çalışır</td><td>B</td></tr>
+    <tr><td>Çark torku</td><td>Parmak ucu ölçümü</td><td>~0,03–0,08 Nm; tık duyulur ve hissedilir</td><td>B</td></tr>
+    <tr><td>Kapak çekme</td><td>Yeni, 200 açma-kapama ve ısıl yaşlandırma sonrası</td><td>~8–20 N</td><td>B</td></tr>
+    <tr><td>Askı deliği</td><td>Statik çekme</td><td>50 N'de 60 sn beyazlama yok; 100 N'de kırılma yok; "yük taşımaz" uyarısı</td><td>B</td></tr>
+    <tr><td>Tık başına doz</td><td>Tartım</td><td>Beyan edilen gramın ±%15'i</td><td>B</td></tr>
+    <tr><td>Sevkiyat</td><td>ISTA 3A; ASTM D4169</td><td>Hasarsız</td><td>Ö</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:12.5px">Kaynak: <a href="https://eur-lex.europa.eu/eli/reco/2006/647/oj/eng">2006/647/AT</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5489936">Pharmaceutics 2017</a>, <a href="https://www.intertek.com/resources/faqs/2026/packaging-testing/">Intertek</a>.</p>
+  <div class="gap"><b>Boşluk:</b> Cosmogen, Berry, Induplast ve Quadpack iç bağlantıları için söküm düzeyinde kaynak yok. PP'nin UV filtreleri ve esterlerle şişme verisi; kozmetik sınıfı geri dönüştürülmüş PP'nin fiyat farkı. Çark torku, kapak çekme ve askı dayanımı için yayımlanmış sayısal ölçüt yok; çocuk ve yaşlı parmak kuvveti verileri alınamadı. Lazer baskı ve açılmamışlık kanıtı maliyeti.</div>
+</section>
+
+<section id="s5">
+  <h2><small>5 · Fikri mülkiyet</small>Temel mekanizma kamu malı; risk ve fırsat arayüzde</h2>
+  <p>Çark, vidalı mil ve oval gövdenin dönmeyi önlemesi 1985 öncelikli, süresi dolmuş bir patentte açıklanmıştır (<a href="https://patents.google.com/patent/US4702399A/en">US4702399</a>); kimsenin tekelinde değil, Wedge de patentleyemez. Risk ve korunabilir alan dolum arayüzündedir. 2 Aralık 2026'daki kamuya açıklama saatleri başlattı.</p>
+  <div class="tiles">
+    <div class="tile"><b style="font-size:20px">6.000–12.000 EUR</b><span>İlk yıl toplam FM bütçesi (332.000–665.000 TL). Teklifle değiştirilmeli. <span class="tag">B</span></span></div>
+    <div class="tile"><b>~6.981 TL</b><span>Türkiye çoklu tasarım başvurusu, 8 görünüm (≈138 USD), yayım hariç. <span class="tag">B</span></span></div>
+    <div class="tile"><b>850 EUR</b><span>AB tasarımı, 5 tasarım: 350 + 4 × 125. <span class="tag">Ö</span></span></div>
+    <div class="tile"><b>100.000 TL</b><span>KOSGEB Ar-Ge Ür-Ge programında FM giderleri için üst sınır (vekil ücreti dahil). <span class="tag">Ö</span></span></div>
+  </div>
+
+  <h3>Hoşgörü süreleri</h3>
+  <div class="scroll"><table>
+    <tr><th>Hak</th><th>Ülke</th><th>Açıklamanın sonucu</th><th>Son tarih</th><th>Tür</th></tr>
+    <tr><td>Tescilli tasarım</td><td>Türkiye</td><td>12 ay hoşgörü</td><td><b>02.12.2027</b></td><td>Ö (ikincil)</td></tr>
+    <tr><td>Tescilli tasarım</td><td>AB, İngiltere, ABD</td><td>12 ay hoşgörü</td><td><b>02.12.2027</b></td><td>Ö</td></tr>
+    <tr><td>Tescilli tasarım</td><td>Kore, Japonya</td><td>12 ay; başvuruda beyan ve kanıt gerekir</td><td><b>02.12.2027</b></td><td>Ö</td></tr>
+    <tr><td>Tescilli tasarım</td><td>Çin</td><td>Hoşgörü yok; gösterilen görünüm korunamaz</td><td><b>Kapandı</b></td><td>Ö</td></tr>
+    <tr><td>Patent</td><td>EPO</td><td>Başvuranın kendi açıklaması için hoşgörü yok</td><td><b>Gösterilen özellikler için kapandı</b></td><td>Ö</td></tr>
+    <tr><td>Patent, faydalı model</td><td>Türkiye</td><td>Buluşçunun 12 ay içindeki açıklaması zarar vermez</td><td><b>02.12.2027</b></td><td>Ö (ikincil)</td></tr>
+    <tr><td>Tescilsiz tasarım</td><td>Türkiye</td><td>İlk kamuya sunumdan itibaren 3 yıl</td><td><b>02.12.2029</b></td><td>Ö (ikincil)</td></tr>
+    <tr><td>Açıklanmamış dolum arayüzü</td><td>Her yer</td><td>Yayımlanmadıkça tam korunabilir</td><td><b>Her yayından önce başvuru</b></td><td>B</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:12.5px">Kaynak: <a href="https://kulacoglu.av.tr/endustriyel-tasarim-tescili-ve-tasarim-hakkinin-korunmasi/">Kulaçoğlu</a>, <a href="https://eur-lex.europa.eu/eli/reg/2002/6/2013-07-01/eng">Tüzük 6/2002</a>, <a href="https://www.uspto.gov/ip-policy/industrial-design-policy/grace-period-industrial-designs">USPTO</a>, <a href="https://www.mewburn.com/law-practice-library/grace-periods-for-disclosure-of-a-design-before-applying-for-a-registered-design-right">Mewburn Ellis</a>, <a href="https://link.epo.org/web/the_european_patent_system_and_the_grace_period_study_en.pdf">EPO</a>, <a href="https://www.iam-media.com/review/the-patent-prosecution-review/2027/article/turkiye-comprehensive-guide-patent-prosecution-under-the-turkish-industrial-property-law">IAM</a>.</p>
+  <p>Hoşgörü süresi rüçhan hakkı değildir: arada benzer bir tasarımı bağımsız yayımlayan üçüncü kişi Wedge'i zayıflatabilir. On ikinci ayı beklemek yerine erken başvurulmalı <span class="tag">B</span>. Sayfayı kaldırmak açıklamayı geri almaz; yalnızca yeni ayrıntının sızmasını durdurur <span class="tag">B</span>.</p>
+
+  <h3>Risk haritası (ön araştırma)</h3>
+  <p class="sub">Hukuki durumlar Google Patents varsayımıdır; profesyonel serbestlik görüşünün yerini tutmaz. Kapsam sütunu yayımlanmış istem özetidir.</p>
+  <div class="scroll"><table>
+    <tr><th>Patent ailesi</th><th>Sahibi</th><th>Kapsam</th><th>Görülen ülkeler</th><th>Hangi genel mimari için risk <span class="tag">B</span></th></tr>
+    <tr><td><a href="https://patents.google.com/patent/US11800920B2/en">US11800920</a> / EP4312658</td><td>Estée Lauder</td><td>İç içe iki borulu kartuş; vidalı mil kartuşun parçası; yaylı tırnaklar</td><td>ABD, EP (TR belirlenmiş), Çin, Kore, Japonya</td><td>A tipi: yüksek; TR geçerliliği doğrulanmalı</td></tr>
+    <tr><td><a href="https://patents.google.com/patent/WO2020152223A1/en">WO2020152223</a> / EP3914124</td><td>Unilever</td><td>Eksenel olarak sabit, çıkarılabilir tutucu; çubuğa gömülen köprüler</td><td>EP, ABD, Çin</td><td>C tipi: orta</td></tr>
+    <tr><td><a href="https://patents.google.com/patent/KR102760425B1/en">KR102760425</a>, <a href="https://patents.google.com/patent/US12262805B2/en">US12262805</a></td><td>Samhwa</td><td>Güneş ürünü dolum ünitesi; kayarak kilitlenen kabuk ve tutucu</td><td>Kore, ABD, Çin</td><td>B tipi: Türkiye ve AB'de düşük; ABD, Kore, Çin'de yüksek</td></tr>
+    <tr><td><a href="https://patents.google.com/patent/US12616291B2/en">US12616291</a></td><td>D. C. Chung</td><td>Taban kiti + ayrılabilir dolum kiti</td><td>Kore, ABD</td><td>B tipi: yalnız ABD ve Kore</td></tr>
+    <tr><td><a href="https://patents.google.com/patent/US11950680B2/en">US11950680</a></td><td>Holy Pit</td><td>İnce iç kılıf (10–2.000 µm); vidasız itme</td><td>ABD, İngiltere, Avusturya, Almanya</td><td>Vidasız C tipi: orta</td></tr>
+    <tr><td>Cosmogen &amp; Asquan, Quadpack, Berry</td><td>—</td><td>"Patentli" beyanı var; numara bulunamadı</td><td>Boşluk</td><td><b>En büyük çözülmemiş risk</b></td></tr>
+  </table></div>
+  <p>Bir Avrupa patenti Türkiye'de ancak sahibi süresinde Türkçe çeviriyle geçerli kıldıysa etkilidir (<a href="https://www.epo.org/en/legal/national-law/2023/iv/tr.html">EPO</a>). Yalnız ABD, Kore ve Çin üyesi olan aileler Türkiye'de üretimi ve AB'de satışı engelleyemez; bu ülkelere ihracatta bağlayıcıdır <span class="tag">B</span>.</p>
+
+  <div class="two">
+    <div class="list do"><h4>Yapılacaklar <span class="tag">B</span></h4><ol>
+      <li>Yayımlanan model ve raporları satır satır oku<span>Tam olarak neyin açıklandığını listele.</span></li>
+      <li>Git kayıt geçmişini ve sayfa arşivini tarihli kanıt olarak sakla</li>
+      <li>Başvurudan önce arayüz ayrıntısını gösterme<span>Hiçbir sayfada, fuarda ya da numune kitinde.</span></li>
+      <li>Alıcılarla gizlilik sözleşmesiyle görüş</li></ol></div>
+    <div class="list"><h4>Takvim ve ücret</h4><ol>
+      <li>Serbestlik görüşü ve sicil taramaları<span>Aralık 2026 – Şubat 2027 · vekil ücreti boşluk (kaba tahmin birkaç bin EUR) <span class="tag">B</span></span></li>
+      <li>Türkiye çoklu tasarım başvurusu<span>Ocak 2027 · ~6.981 TL (<a href="https://www.turkpatent.gov.tr/tasarim-islem-ucretleri">TÜRKPATENT</a>)</span></li>
+      <li>AB tasarımı (5 tasarım)<span>Ocak – Şubat 2027 · 850 EUR (<a href="https://boult.com/bulletin/eu-design-reform-new-design-fees-and-changes-to-renewal-dates">Boult</a>)</span></li>
+      <li>Marka araştırması ve başvurusu<span>Şubat – Mart 2027 · ücret boşluk</span></li>
+      <li>Arayüz için faydalı model ya da patent (Türkiye)<span>Arayüz dondurulunca, yayından önce · KOBİ ilk patent 10.980 → 3.137 TL, basın hesabı <span class="tag">Y</span> (<a href="https://www.alomaliye.com/2026/11/03/kobilere-ilk-patentte-yuzde-75-indirim/">Alomaliye, 03.11.2026</a>)</span></li>
+      <li>Yurt dışı patent kararı (PCT ya da EP)<span>İlk başvurudan sonraki 12 ay içinde · on binlerce EUR, kaba tahmin <span class="tag">B</span></span></li></ol></div>
+  </div>
+  <p>Seçenek: Lahey yolu (TR, AB, İngiltere, ABD, Kore, Japonya), temel ücret 397 CHF + ülke ücretleri (<a href="https://wipo.int/hague/en/fees/sched.html">WIPO</a>) <span class="tag">Ö</span>. Açık arayüz ile patent birlikte ancak başvuru yayından önce yapılırsa mümkündür; kozmetikte paylaşılan bir dolum standardı bulunamadı.</p>
+  <div class="gap"><b>Boşluk:</b> Cosmogen &amp; Asquan, Quadpack ve Berry patent numaraları. Vekil ücreti, marka ücreti, faydalı model ücreti, Lahey ülke ücretleri. Avrupa patentlerinin Türkiye'deki geçerliliği doğrulanmadı.</div>
+</section>
+
+<section id="s6">
+  <h2><small>6 · Türkiye tedarik zinciri</small>Vergiler raf fiyatının %31'ini alır</h2>
+  <p>KDV %20'dir ve ÖTV dahil tutar üzerinden hesaplanır; ÖTV %20'dir ve bir kez alınır. Hesap, ÖTV'nin markanın kendi satış fiyatı üzerinden doğduğu temkinli varsayıma dayanır. Fason üretimde mükellefin kim ve matrahın hangi fiyat olduğu sonucu büyük ölçüde değiştirir; fiyat belirlenmeden önce mali müşavir görüşü şarttır.</p>
+  <div class="tiles">
+    <div class="tile"><b>%20 + %20</b><span>KDV ve ÖTV oranları. <span class="tag">Ö</span></span></div>
+    <div class="tile"><b>%43–60</b><span>Markaya kalan pay (ürün maliyeti öncesi), raf fiyatının yüzdesi. <span class="tag">B</span></span></div>
+    <div class="tile"><b>142 TL</b><span>Tek dolumun pazaryerinde bıraktığı katkı. Reklam harcamasını taşımaz. <span class="tag">B</span></span></div>
+    <div class="tile"><b>~1,9 kat</b><span>Çin'den bitmiş ürün ithalinde maliyetin CIF değere oranı. Doğrulanmamış oranlarla. <span class="tag">B</span></span></div>
+  </div>
+  <div class="fig"><h4>Pazarlama öncesi katkı, ürün ve kanala göre</h4><p class="note">TL / sipariş. Raf fiyatından KDV, ÖTV, komisyon ya da ödeme, platform bedeli, kargo ve ürün maliyeti (orta nokta) düşüldükten sonra kalan. <span class="tag">B</span></p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Trendyol</span><span><i style="background:var(--s3)"></i>Kendi site</span></div>
+    <div class="bars" id="c-katki"></div>
+    <p class="src">Girdiler: Trendyol komisyonu %17–20, hizmet bedeli 10,99 TL + KDV, kargo 81,95 TL + KDV (<a href="https://www.parasut.com/blog/trendyol-magaza-komisyon-oranlari">Paraşüt, 05.11.2026</a>); sanal POS %2,19–4,29 (<a href="https://www.karekod.org/blog/sanal-pos-komisyon-oranlari/">Karekod</a>); anlaşmalı kargo 55 TL'den (<a href="https://www.ideasoft.com.tr/e-ticaret-kargo-ucretleri/">IdeaSoft</a>); ÖTV: <a href="https://www.kizilkaya.com.tr/media/3865/Gelir-%C4%B0daresi-Ba%C5%9Fkanl%C4%B1%C4%9F%C4%B1---Argan-ve-Kakt%C3%BCs-Ya%C4%9F%C4%B1-ile-Krem-Tesliminde-KDV-ve-%C3%96TV-oranlar%C4%B1-hk..pdf">GİB özelgesi</a>.</p></div>
+  <div class="fig"><h4>Katkının raf fiyatına oranı</h4><p class="note">Yüzde. <span class="tag">B</span></p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Trendyol</span><span><i style="background:var(--s3)"></i>Kendi site</span></div>
+    <div class="bars" id="c-pay"></div>
+    <p class="src">Ürün maliyeti ilk rapordaki Çin çapalı tahmindir (set 2,3–4,0 USD, dolum 1,7–2,9 USD); Türk fason stick fiyatı hâlâ yayımlanmış değil.</p></div>
+  <h3>Raf fiyatından katkıya: adım adım</h3>
+  <div class="scroll"><table>
+    <tr><th>Kalem (TL)</th><th>Set, Trendyol</th><th>Set, kendi site</th><th>Dolum, Trendyol</th><th>Dolum, kendi site</th><th>Sezon paketi, kendi site</th><th>Tür</th></tr>
+    <tr><td>Raf fiyatı (KDV dahil)</td><td>1.190</td><td>1.190</td><td>690</td><td>690</td><td>2.290</td><td>B</td></tr>
+    <tr><td>KDV (%20)</td><td>−198</td><td>−198</td><td>−115</td><td>−115</td><td>−382</td><td>Ö (oran)</td></tr>
+    <tr><td>ÖTV (%20)</td><td>−165</td><td>−165</td><td>−96</td><td>−96</td><td>−318</td><td>Ö (oran)</td></tr>
+    <tr><td>Vergiler sonrası net satış</td><td>826</td><td>826</td><td>479</td><td>479</td><td>1.590</td><td>B</td></tr>
+    <tr><td>Komisyon (%18,5) ya da ödeme (%3)</td><td>−220</td><td>−36</td><td>−128</td><td>−21</td><td>−69</td><td>Y</td></tr>
+    <tr><td>Platform bedeli</td><td>−11</td><td>0</td><td>−11</td><td>0</td><td>0</td><td>Y</td></tr>
+    <tr><td>Kargo</td><td>−82</td><td>−75</td><td>−82</td><td>−75</td><td>−75</td><td>Y</td></tr>
+    <tr><td>Ürün maliyeti (orta nokta)</td><td>−160</td><td>−160</td><td>−117</td><td>−117</td><td>−394</td><td>B</td></tr>
+    <tr><td><b>Pazarlama öncesi katkı</b></td><td><b>353</b></td><td><b>555</b></td><td><b>142</b></td><td><b>267</b></td><td><b>1.053</b></td><td>B</td></tr>
+    <tr><td>Katkı, USD</td><td>7,0</td><td>10,9</td><td>2,8</td><td>5,3</td><td>20,7</td><td>B</td></tr>
+    <tr><td>Katkı / raf fiyatı</td><td>%30</td><td>%47</td><td>%21</td><td>%39</td><td>%46</td><td>B</td></tr>
+  </table></div>
+  <p><b>Sonuç.</b> Dolum kendi sitede ve paket içinde satılmalı. Zincirde tablo daha sert: perakendecinin kozmetikteki payı belgelenmemiş; market tedarikçisi basınında 100 TL'ye verilen ürünün 200 TL'ye satıldığı örnek var (<a href="https://www.yeniasir.com.tr/ekonomi/2026/01/13/market-hem-ureticiyi-hem-de-tuketiciyi-vuruyor-bircok-urunde-fark-yuzde-100u-gecti">Yeni Asır, 13.01.2026</a>). Amazon Türkiye yeni satıcılara 31.12.2026'ya kadar %1 komisyon uyguluyor (<a href="https://www.foreks.com/haber/detay/6ac608c195016b5817e669d9/FRKS/tr/amazon-turkiye-yeni-saticilara-avantajli-firsatlar-sundugunu-duyurdu-07-10-26/">Foreks, 07.10.2026</a>).</p>
+
+  <h3>Maliyet çapaları</h3>
+  <div class="scroll"><table>
+    <tr><th>Kalem</th><th>Değer</th><th>Tür</th><th>Kaynak</th></tr>
+    <tr><td>Basit tek gözlü kalıp</td><td>50.000–150.000 TL</td><td>Y</td><td><a href="https://www.pikselfasonenjeksiyon.com/blog-kalip-fiyatlari.html">Piksel, 2026</a></td></tr>
+    <tr><td>2–4 gözlü kalıp</td><td>150.000–400.000 TL</td><td>Y</td><td>aynı kaynak</td></tr>
+    <tr><td>8–32 gözlü, sıcak yolluklu</td><td>400.000–1.000.000+ TL</td><td>Y</td><td>aynı kaynak</td></tr>
+    <tr><td>Fason SPF 50 krem, 150 ml (yalnız üretim)</td><td>1.000 adette 55–90 TL; 10.000 adette 25–45 TL</td><td>Y</td><td><a href="https://www.elyapharma.com.tr/fason-kozmetik-fiyatlari-2026">Elya Pharma, 28.08.2026</a></td></tr>
+    <tr><td>Fason avans</td><td>%30–50 peşin, kalanı teslimde</td><td>Y</td><td>aynı kaynak</td></tr>
+    <tr><td>In vivo SPF (ISO 24444)</td><td>1.931–2.112 USD</td><td>Ö (liste)</td><td><a href="https://www.certifiedcosmetics.com/tr/?p=28738">Certified Cosmetics</a></td></tr>
+    <tr><td>In vitro SPF</td><td>511 USD; 10–15 iş günü</td><td>Ö (liste)</td><td><a href="https://www.certifiedcosmetics.com/tr/?p=29895">Certified Cosmetics</a></td></tr>
+    <tr><td>TİTCK firma kaydı; barkod başı ürün kaydı</td><td>9.117 TL; 322 TL (yerli), 536 TL (ithal)</td><td>Ö</td><td><a href="https://pimgrup.com/titck-2026-yili-fiyat-tarifesi/">PİM Grup, 02.01.2026</a></td></tr>
+    <tr><td>Asgari ücretli bir çalışanın işverene maliyeti</td><td>40.875 TL/ay (2026)</td><td>Ö</td><td><a href="https://www.ey.com/tr_tr/insights/tax/2026-asgari-ucret">EY</a></td></tr>
+    <tr><td>Limited şirket kuruluşu</td><td>30.500–39.500 TL + 50.000 TL sermaye</td><td>Y</td><td><a href="https://vergimerkezi.com.tr/2026-limited-sirket-kurma-maliyeti-kalem-kalem-analiz/">Vergi Merkezi</a></td></tr>
+  </table></div>
+  <p>Kremin fiyatı hacim oranıyla stick'e çevrilemez: susuz SPF 50+ stick gram başına daha çok filtre ve mum taşır ve sıcak dolum ister <span class="tag">B</span>.</p>
+
+  <h3>Aday tedarikçiler (kendi beyanları; hiçbiri aranmadı)</h3>
+  <div class="scroll"><table>
+    <tr><th>Aday</th><th>Rol</th><th>Kendi beyanı</th><th>Doğrulanacak</th></tr>
+    <tr><td><a href="https://darkozmetik.com/pages/stick-urun-imalat-ve-dolum">Dar Kozmetik</a> (Pendik)</td><td>Fason stick</td><td>Stick güneş kremi; küçük deneme partileri</td><td>ISO 22716, asgari miktar, hazır SPF raporu</td></tr>
+    <tr><td><a href="https://www.mcccosmetic.com.tr/fason-gunes-kremi-spf-uretimi/">MCC Kozmetik</a></td><td>Fason SPF</td><td>SPF dudak balmı (sıcak dökme); esnek asgari miktar</td><td>Stick hattı</td></tr>
+    <tr><td><a href="https://elyakozmetik.com/fason-krem-uretimi">Elya Kozmetik</a> (İstanbul)</td><td>Fason SPF</td><td>SPF 15–50+; 1.000 adet</td><td>Stick yok; belge</td></tr>
+    <tr><td><a href="https://www.rowekozmetik.com/">Rowe</a>, <a href="https://www.mkngroup.com.tr/en/contract-manufacturing/cosmetics">MKN Group</a>, <a href="https://rikikozmetik.com/">Riki</a></td><td>Fason</td><td>ISO 22716 beyanı</td><td>Güneş ve stick yeteneği</td></tr>
+    <tr><td>SNZ Kimya (Sinoz, Sinop)</td><td>Büyük ölçek dolum</td><td>Başka markalara üretim planı</td><td>Stick</td></tr>
+    <tr><td><a href="https://www.pikselfasonenjeksiyon.com/blog-kalip-fiyatlari.html">Piksel Grup</a> (Torbalı)</td><td>Kalıp ve enjeksiyon</td><td>Fiyat aralığı yayımlıyor</td><td>Kozmetik referansı</td></tr>
+    <tr><td><a href="https://rosti.com/locations/rosti-turkey/">Rosti Turkey</a> (Silivri)</td><td>Enjeksiyon ve montaj</td><td>Kozmetik ambalaj</td><td>Küçük seri kabulü</td></tr>
+    <tr><td><a href="https://www.feniksambalaj.com.tr/en-US/products/fn-31-deostick-20">Feniks Ambalaj</a>, <a href="https://www.ozdenambalaj.com/product-page/ozd9004-50ml">Özden Ambalaj</a></td><td>Stok stick ambalaj</td><td>20–50 ml deo stick</td><td>Fiyat, asgari miktar, kalıp sahipliği</td></tr>
+    <tr><td><a href="https://www.sgs.com/en-tr/services/sunscreen-testing-services">SGS İstanbul</a>, <a href="https://masslab.com.tr/">MassLab</a>, Dermokoz, <a href="https://www.kozaydanismanlik.com/hizmetler/laboratuvar/gunes-koruma-faktoru-gkf-testi-spf-testi/">Kozay</a></td><td>Test ve dosya</td><td>SPF, stabilite, güvenlilik raporu</td><td>Panelin fiilen nerede yürütüldüğü</td></tr>
+  </table></div>
+  <p>En hızlı kısa yol <span class="tag">B</span>: Türkiye'de satılan yerli SPF stick'lerin arka etiketindeki üretici satırını okumak; test edilmiş stick'i zaten üreten fasoncuyu bu gösterir.</p>
+  <div class="gap"><b>Boşluk:</b> Stick için birim ya da kg fiyatı, kalıp teslim süresi ve ödeme planı, PP reçine TL fiyatı, sorumlu teknik eleman maliyeti, güvenlilik raporu fiyatı, zincirlerin ticari koşulları.</div>
+</section>
+
+<section id="s7">
+  <h2><small>7 · Pazara giriş</small>Önce kendi site ve resmî mağaza, zincir en son</h2>
+  <p>Türk markaları dijitalde büyüyüp sonra rafa çıkıyor. Wedge bu markaların düşük fiyat ve yüksek hacim yolunu izleyemez; onlar kanal örneğidir, konum örneği değil. Dolum hatırlatması müşteri ilişkisi ister; her sette dolum fiyatına kayıt için karekod bulunmalı <span class="tag">B</span>.</p>
+  <h3>Kanal sırası</h3>
+  <div class="scroll"><table>
+    <tr><th>Sıra</th><th>Kanal</th><th>Ne zaman</th><th>Neden</th><th>Tür</th></tr>
+    <tr><td>1</td><td><b>Kendi site</b>: bekleme listesi, ön kayıt, dolum</td><td>Ocak 2027'den itibaren</td><td>Katkı %39–47; müşteri verisi</td><td>B</td></tr>
+    <tr><td>2</td><td><b>Trendyol ve Hepsiburada</b> resmî mağaza</td><td>Pilot ve 2028 baharı</td><td>Kişisel bakım ve kozmetik e-ticarette en hızlı büyüyen üç kategoriden biri (+%61,3) (<a href="https://www.dunya.com/sektorler/sanal-ticaretle-guzellesiyoruz-haberi-832369">Dünya</a>)</td><td>Ö</td></tr>
+    <tr><td>3</td><td><b>Dermo e-eczaneler</b></td><td>2028</td><td>Genç yerli stick'leri listeliyorlar (<a href="https://www.dermoeczanem.com/stick-gunes-kremi">Dermoeczanem</a>)</td><td>Ö</td></tr>
+    <tr><td>4</td><td><b>Etkinlik, kulüp, marina, kayak</b> ve açık hava mağazaları</td><td>2027 sonbaharından itibaren</td><td>Ucuz numune; karşı sezon</td><td>B</td></tr>
+    <tr><td>5</td><td><b>Kurumsal ve otel</b> (hediye, ortak marka)</td><td>2028</td><td>Oteller çoğunlukla ücretsiz güneş kremi veriyor; birim satış zayıf (<a href="https://pulse.experienceispa.com/pulse-august-2025/0839980001753988877/p59">ISPA</a>)</td><td>Ö</td></tr>
+    <tr><td>6</td><td><b>Zincirler</b> (Gratis, Watsons, Rossmann)</td><td>2029, tekrar alım kanıtından sonra</td><td>Rafa giriş maliyeti ve 150 gün vade</td><td>Y</td></tr>
+  </table></div>
+  <p class="sub">TikTok Shop Türkiye'de yok (<a href="https://newsroom.tiktok.com/tiktok-shop-expands-across-europe?lang=en-150">TikTok, 28.05.2026</a>); sosyal içerik kendi siteye ve resmî mağazaya yönlendirir.</p>
+
+  <h3>Ön talep: e-posta listesi değil, ücretli ön kayıt</h3>
+  <div class="tiles">
+    <div class="tile"><b>≥300</b><span>Mart 2027'ye kadar hedeflenen depozito sayısı. <span class="tag">B</span></span></div>
+    <div class="tile"><b>4.500 → 5</b><span>Bir örnekte bekleme listesi kaydından ödeyen müşteriye dönüşüm. <span class="tag">Y</span></span></div>
+    <div class="tile"><b>100.000 GBP</b><span>Wild'ın lansman öncesi satışı; 500'den fazla çevrimiçi gruba girerek. <span class="tag">Ö</span></span></div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Ölçüt</th><th>Yayımlanmış aralık <span class="tag">Y</span></th><th>Wedge eşiği <span class="tag">B</span></th></tr>
+    <tr><td>Ziyaretçi → kayıt (karışık trafik)</td><td>%5–10</td><td>≥%10 (topluluk trafiği)</td></tr>
+    <tr><td>Ziyaretçi → kayıt (ücretli reklam)</td><td>%3–10</td><td>≥%5</td></tr>
+    <tr><td>Kayıt → ödeme</td><td>%5–25; bir ay içinde ~%20</td><td>30 günde ≥%10–20</td></tr>
+    <tr><td>Üç mesajın karşılaştırması (spor / ebeveyn / tasarım nesnesi)</td><td>—</td><td>Depozito başı maliyet; en düşük olan seçilir</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:12.5px">Kaynak: <a href="https://www.seedprod.com/coming-soon-page-conversion-rate/">SeedProd</a>, <a href="https://app.getlaunchlist.com/tools/waitlist-benchmark">LaunchList (kıyas)</a>, <a href="https://app.getlaunchlist.com/glossary/waitlist-conversion-rate">LaunchList (dönüşüm)</a>, <a href="https://blog.getlaunchlist.com/blog/why-is-my-waitlist-not-converting">LaunchList (örnek)</a>, <a href="https://www.shopify.com/blog/wild-launch-strategy">Shopify</a>.</p>
+  <p>SPF ürününü TİTCK bildirimi ve testler tamamlanmadan satmak düzenleyici soru doğurur; ön kayıt iade edilebilir depozito olarak kurulmalı ve hukuki görüş alınmalı.</p>
+  <p><b>Güven.</b> En ucuz inandırıcı yanıt <span class="tag">B</span>: lansmandan önce iki bağımsız laboratuvarda test; laboratuvar adı, tarih ve parti sonucunu gösteren açık "test dosyası" sayfası; her dolumda bu sayfaya giden karekod ve doz talimatı. TİTCK'nın 2026 ilk çeyrek denetim haberleri "denetlenen 10 üründen 8'i uygunsuz" başlığıyla çıktı (<a href="https://bigpara.hurriyet.com.tr/haberler/ekonomi-haberleri/denetlenen-10-urunden-8i-uygunsuz-cikti-kozmetik-alarmi_ID100700256/">Bigpara</a>).</p>
+  <p><b>Etkileyiciler.</b> Reklam etiketi zorunlu ve marka ayrıca sorumlu (<a href="https://ticaret.gov.tr/haberler/ticaret-bakanligi-sosyal-medya-etkileyicileri-icin-kilavuz-yayimladi">Ticaret Bakanlığı</a>); Reklam Kurulu Ekim 2026 toplantısında 17,2 milyon TL ceza kesti (<a href="https://www.alomaliye.com/2026/10/16/aldatici-reklamlara-17-2-milyon-tl-ceza/">Alomaliye</a>). Mikro etkileyici Reels ücreti ajans tahminine göre 5.000–25.000 TL <span class="tag">Y</span> (<a href="https://braverytechnology.com/tr/?p=4566">Bravery Technology</a>); bu, 5–25 başlangıç setinin brüt geliri. Ürün gönderimi ve satış ortaklığı kodları daha verimli <span class="tag">B</span>.</p>
+
+  <h3>24 aylık takvim</h3>
+  <div class="steps">
+    <div class="step"><b>Ara 2026 – Şub 2027</b><div><h4>Söküm, teklif, başvuru</h4><p>Rakip sökümü; 3 kalıpçı, 3 fasoncu teklifi; arayüz kararı. Bekleme listesi; üç mesaj testi; Paris Packaging Week ziyareti (3–4 Şubat).</p><p>Serbestlik görüşü; TR ve AB tasarım başvurusu; şirket ve NACE kararı. <b>Kapı K0: Mart 2027.</b></p></div></div>
+    <div class="step"><b>Mar – May 2027</b><div><h4>Pilot kalıp</h4><p>Pilot kalıp; fason deneme dolumu; stabilite başlar. Ücretli ön kayıt; Cosmopack ziyareti (18–20 Mart).</p><p>Arayüz başvurusu; marka başvurusu; KOSGEB hazırlığı.</p></div></div>
+    <div class="step"><b>Haz – Ağu 2027</b><div><h4>Testler ve ilk parti</h4><p>SPF ve UVA testleri; ÜTS bildirimi; ilk parti. BeautyIstanbul (3–5 Haziran); geç sezon pilot satışı.</p><p>Melek ya da kitle fonlaması hazırlığı. <b>Kapı K1: Eylül 2027.</b></p></div></div>
+    <div class="step"><b>Eyl – Kas 2027</b><div><h4>Düzeltme ve V2 tanımı</h4><p>Pilot verisiyle düzeltme. Maraton fuarı; Luxe Pack (4–6 Ekim); B2B numune kiti.</p><p>Çelik kalıp finansmanı; 02.12.2027 son tarih. <b>Kapı K2: Kasım 2027.</b></p></div></div>
+    <div class="step"><b>Ara 2027 – Mar 2028</b><div><h4>Çelik kalıp</h4><p>Çelik kalıp; lansman partisi; ikinci laboratuvar. Kayak sezonu pilotu; pazaryeri mağazaları.</p><p>E-ihracat desteği başvuru hazırlığı.</p></div></div>
+    <div class="step"><b>Nis – Ağu 2028</b><div><h4>Lansman</h4><p>Seri üretim; dolum stoğu. Lansman; dermo e-eczane; etkinlik ve marina. <b>Kapı K3: Eylül 2028.</b></p></div></div>
+    <div class="step"><b>Eyl – Ara 2028</b><div><h4>AB dosyası ve B2B</h4><p>AB dosyası (sorumlu kişi, CPNP, ambalaj kaydı). 2029–2030 yazı için B2B görüşmeleri; kayak.</p><p>İhracat destekleri; ikinci tur.</p></div></div>
+  </div>
+
+  <h3>Fuar ve ödül takvimi</h3>
+  <p class="sub">Fuar tarihleri kaynaklarda kısmen çelişir; kayıttan önce düzenleyiciden teyit edilmeli.</p>
+  <div class="scroll"><table>
+    <tr><th>Etkinlik ya da ödül</th><th>Tarih</th><th>Maliyet</th><th>Wedge için not <span class="tag">B</span></th><th>Tür</th></tr>
+    <tr><td><a href="https://www.parispackagingweek.com/en/awards/">Paris Packaging Week</a></td><td>3–4 Şubat 2027</td><td>İnovasyon ödülüne katılım ücretsiz; stant boşluk</td><td>Ziyaretçi olarak; arayüz gösterilmez</td><td>Ö</td></tr>
+    <tr><td><a href="https://www.cosmoprof.com/en/the-fair/cosmopack/">Cosmopack Bologna</a></td><td>18–20 Mart 2027</td><td>Stant boşluk</td><td>Ziyaret; fasoncu ve ambalajcı taraması</td><td>Ö</td></tr>
+    <tr><td><a href="https://beauty-istanbul.com">BeautyIstanbul</a></td><td>3–5 Haziran 2027</td><td>Stant boşluk</td><td>Ev sahibi fuar; ilk B2B gösterimi</td><td>Ö</td></tr>
+    <tr><td><a href="https://www.fair-point.com/en/events/luxe-pack-monaco?id=5883">Luxe Pack Monaco</a></td><td>4–6 Ekim 2027</td><td>Stant boşluk</td><td>Ortak finansman olursa</td><td>Y</td></tr>
+    <tr><td><a href="https://beautyworld-dubai.ae.messefrankfurt.com/dubai/en/visit-the-show/why-visit.html">Beautyworld Middle East</a></td><td>19–21 Ekim 2027</td><td>Stant boşluk</td><td>Körfez için 2028 kararı</td><td>Ö</td></tr>
+    <tr><td><a href="https://www.red-dot.org/pd/dates-fees">Red Dot Ürün Tasarımı 2027</a></td><td>Geç kayıt 15.01.2027'ye kadar</td><td>935 EUR; kazanan paketi 4.900 EUR'dan</td><td>Fiziksel ürün ister; 2028'e bırakılmalı</td><td>Ö</td></tr>
+    <tr><td><a href="https://ifdesign.com/en/architecture-call-for-entries">iF Design Award 2027</a></td><td>Kayıt Kasım 2026'da kapandı</td><td>300–500 EUR</td><td>2028 hedefi</td><td>Y</td></tr>
+    <tr><td><a href="https://thedieline.com/dieline-awards-2027-fall-entry-rate-ladder/">Dieline Awards</a></td><td>2027 kaydı açık, kademeli</td><td>385–545 USD</td><td>En ucuz ambalaja özel ödül</td><td>Ö</td></tr>
+  </table></div>
+  <p>Karşı sezon gerçek bir kaldıraç: Erciyes sezonu Aralık ortasında açılıp Mayıs'a kadar sürer ve bu dönemde rakipler güneş bakımı reklamı yapmaz; Decathlon Almanya güneş stick'lerini kış sporları kategorisinde listeliyor (<a href="https://www.decathlon.de/alle-sportarten-a-z/wintersport/suncreme">Decathlon</a>).</p>
+  <div class="gap"><b>Boşluk:</b> Türkiye'de güzellik için müşteri edinme maliyeti, reklam birim fiyatları, iade oranı, pazaryeri kampanya takvimi. Fuar stant maliyetleri.</div>
+</section>
+
+<section id="s8">
+  <h2><small>8 · İhracat ve B2B</small>Önce Almanya; destekler ön finansman ister</h2>
+  <p>Almanya rafı formatın listelenebildiğini gösteriyor: Rossmann en az on SPF 50 stick'i ve bir set + dolum sistemini satıyor. Fiyat merdiveni 20 g'lık mağaza markasında 3,59 EUR'dan Kore markasında 21,99 EUR'ya uzanır; 30 ml'lik doldurulabilir bir ürün için 8–15 EUR aralığı boş görünür <span class="tag">B</span>. Bu, Türkiye fiyatının altında bir AB fiyatı ve daha düşük marj demek.</p>
+  <h3>Pazar sıralaması (veri değil yargı)</h3>
+  <div class="scroll"><table>
+    <tr><th>Sıra <span class="tag">B</span></th><th>Pazar</th><th>Güneş bakım pazarı 2025</th><th>Mevzuat yolu</th><th>Not</th></tr>
+    <tr><td>1</td><td><b><a href="https://www.rossmann.de/de/pflege-und-duft-sunozon-sun-stick-lsf-50/p/4068134014740">Almanya</a></b></td><td>Boşluk</td><td>AB: sorumlu kişi, CPNP, LUCID kaydı</td><td>Doldurulabilir stick rafta <span class="tag">Ö</span></td></tr>
+    <tr><td>2</td><td><b>İngiltere</b></td><td>821 mn USD <span class="tag">Y</span></td><td>Ayrı sorumlu kişi ve bildirim</td><td>Serbest ticaret anlaşması yürürlükte (<a href="https://gov.uk/guidance/summary-of-the-uk-turkey-trade-agreement">gov.uk</a>)</td></tr>
+    <tr><td>3</td><td><b>İspanya, İtalya</b></td><td>731 ve 748 mn USD <span class="tag">Y</span></td><td>AB dosyası kapsar</td><td>Eczane ağırlıklı</td></tr>
+    <tr><td>4</td><td><b>Fransa</b></td><td>Boşluk</td><td>AB + ayıklama etiketi, Citeo (<a href="https://sell.amazon.fr/conformite-a-la-responsabilite-elargie-des-producteurs">Amazon FR</a>)</td><td>Dermokozmetik kalesi</td></tr>
+    <tr><td>5</td><td><b>Körfez</b> (BAE, Suudi Arabistan)</td><td>Suudi: 137 mn USD <span class="tag">Y</span></td><td>Montaji; SFDA; filtre listesi kontrolü (<a href="https://sfda.gov.sa/file/get-allowed-uv-filters">SFDA</a>)</td><td>Kış talebi mevsimi dengeler</td></tr>
+    <tr><td>6</td><td><b>Balkanlar, Hollanda, İskandinavya</b></td><td>Boşluk</td><td>AB dosyası</td><td>Pazaryeri taşması (<a href="https://www.romania-insider.com/romanian-merchants-trendyol-june-2026">Romania Insider</a>)</td></tr>
+    <tr><td>7</td><td><b>Avrasya Ekonomik Birliği</b></td><td>Boşluk</td><td>TR CU 009/2011; yerleşik başvuran (<a href="https://www.tuv.com/market-access-services/en/certification-filter/customs-union-(cu)-technical-regulation-tr-cu-009-2011-safety-of-perfumes-and-cosmetic-products.html">TÜV Rheinland</a>)</td><td>Ödeme ve lojistik riski araştırılmadı</td></tr>
+    <tr><td>8</td><td><b>Avustralya</b></td><td>Boşluk</td><td>Terapötik ürün; 2026 reformu sürüyor (<a href="https://consultations.tga.gov.au/tga/improvements-to-regulation-of-sunscreens-in-aus/">TGA</a>)</td><td>Lisans ya da ortak pazarı</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:12.5px">Pazar büyüklükleri: <a href="https://www.happi.com/?p=273540">Happi</a>, <a href="https://imarcgroup.com/saudi-arabia-sun-care-products-market">IMARC</a>.</p>
+  <p>AB'ye girişte belirleyici olan ücret değil kayıttır: AB'de yerleşik sorumlu kişi olmadan kozmetik satılamaz; Amazon Almanya geçerli LUCID numarası olmayan ilanları kapatır (<a href="https://sell.amazon.de/einhaltung-der-erweiterten-herstellerverantwortung">Amazon DE</a>); 12 Ağustos 2026'dan beri AB dışı satıcılar için ambalajda yetkili temsilci şartı bildiriliyor (<a href="https://www.expan.do/post/authorised-representative-epr-obligation-from-12-august-2026">Expando</a>).</p>
+
+  <h3>Devlet destekleri</h3>
+  <p>Destekler gerçek ama geri ödeme esaslı: fatura önce ödenir, yarısı sonra gelir. Şahıs şirketi yararlanamaz. Tabloda kararlardaki <b>taban</b> tutarlar yer alır; her yıl endekslenir ve 2026'nın resmî güncel tablosu açılamadı (ikincil bir kaynağa göre bazı tavanlar tabanın yaklaşık 4,9 katı <span class="tag">Y</span>; bütçelemeden önce teyit edilmeli).</p>
+  <div class="scroll"><table>
+    <tr><th>Destek</th><th>Oran</th><th>Taban tavan (karar metni)</th><th>Koşul ve not</th></tr>
+    <tr><td><b>Tasarımcı şirketi / tasarım ofisi</b> (md. 15)</td><td>%50</td><td>5.000.000 TL/yıl, 4 yıl</td><td>Tescil, fuar, tanıtım, kira; olağan fuar ve marka desteğiyle birlikte kullanılamaz</td></tr>
+    <tr><td><b>Yurt dışı fuar</b></td><td>m² başına; hedef ülkede %70'e kadar</td><td>250.000 TL sektörel; 750.000 TL prestijli</td><td>Yılda 5 fuar</td></tr>
+    <tr><td><b>Yurt dışı marka tescili</b></td><td>%50</td><td>750.000 TL/yıl</td><td>Türk marka tescili şart</td></tr>
+    <tr><td><b>Pazara giriş belgeleri</b></td><td>%50</td><td>4.000.000 TL/yıl</td><td>RecyClass, COSMOS, SFDA, GSO listede; CPNP, sorumlu kişi ve SPF testi listede yok</td></tr>
+    <tr><td><b>Pazaryeri komisyonu</b></td><td>%50</td><td>750.000 TL/yıl, 3 yıl</td><td>Hedef ülke artışı yok</td></tr>
+    <tr><td><b>Pazaryeri reklamı</b></td><td>%50 (hedef ülkede %70–75)</td><td>7.500.000 TL/yıl</td><td>Pazaryeri başına 3 yıl</td></tr>
+    <tr><td><b>Sipariş karşılama ve depo</b></td><td>%50</td><td>Birlikte 7.500.000 TL/yıl</td><td>Ülke satışının %10'unu aşamaz</td></tr>
+    <tr><td><b>KOSGEB yurt dışı pazar</b></td><td>%70 hibe / %30 geri ödemeli</td><td>300.000 TL/proje (2025 kuralları)</td><td>2026 rakamı boşluk</td></tr>
+  </table></div>
+  <p class="sub" style="font-size:12.5px">Tümü <span class="tag">Ö</span>. Kaynak: <a href="https://ticaret.gov.tr/data/69afdacb269de120c032b73a/5973%20Say%C4%B1l%C4%B1%20Karar.pdf">5973 sayılı Karar</a>, <a href="https://ticaret.gov.tr/data/5b8d8f3013b876125c08b3a8/EK-1B%20Destek%20Kapsam%C4%B1ndaki%20Pazara%20Giri%C5%9F%20Belgeleri%20(26.06.2026).pdf">Ek-1/B, 26.06.2026</a>, <a href="https://www.lexpera.com.tr/mevzuat/cumhurbaskani-kararlari/e-ihracat-destekleri-hakkinda-karar-5986-1">5986 sayılı Karar</a>, <a href="https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Yurtdisi-pazar-destek-programi/2025/Yurt_D%C4%B1%C5%9F%C4%B1_Pazar_Destek_Program%C4%B1_Uygulama_Esaslar%C4%B1.pdf">KOSGEB</a>.</p>
+
+  <h3>B2B: alıcının soracağı, Wedge'in hazırlayacağı</h3>
+  <p>Alıcılar Wedge'i Quadpack, Cosmogen ve Berry'nin ürünleriyle yan yana koyacak. Gerçekçi hedefler 10–25 EUR'ya satan bağımsız ve dermokozmetik güneş markaları, perakendecilerin üst segment alt hatları ve spor perakendecilerinin kendi markaları; 3,59 EUR'luk giriş segmenti değil <span class="tag">B</span>. Yayımlanmış ekonomi ince: özel kalıp için yaklaşık 8.000 USD, 10.000 adet asgari sipariş ve 16–20 hafta bildirilir (<a href="https://www.beautypackaging.com/library/how-to-reduce-cosmetic-packaging-costs-without-sacrificing-quality/">Beauty Packaging</a>).</p>
+  <div class="scroll"><table>
+    <tr><th>Alıcının soracağı <span class="tag">B</span></th><th>Wedge'in hazırlayacağı</th><th>Durum</th></tr>
+    <tr><td>Dolu numune ve formül uyumu</td><td>Fasoncuyla doldurulmuş numune kiti</td><td>2027 üçüncü çeyrek</td></tr>
+    <tr><td>Sızdırmazlık ve ağırlık kaybı verisi</td><td>Bölüm 4 test raporu</td><td>Pilot sonrası</td></tr>
+    <tr><td>Dolum başına plastik tasarrufu</td><td>Tartılmış gram; rakip beyanı %56–62</td><td>Prototip tartımı</td></tr>
+    <tr><td>Geri dönüştürülmüş PP ve geri dönüşüm kanıtı</td><td>RecyClass sınıfı</td><td>V2</td></tr>
+    <tr><td>Dolum hattı uyumu</td><td>Fasoncu hat denemesi tutanağı</td><td>Pilot</td></tr>
+    <tr><td>Asgari sipariş, süre, münhasırlık</td><td>Teklif formu; bölge ya da kategori münhasırlığı</td><td>Kalıp teklifleriyle</td></tr>
+    <tr><td>Hak kanıtı</td><td>Tasarım tescil numaraları; arayüz başvuru numarası</td><td>2027 ilk yarı</td></tr>
+  </table></div>
+  <div class="gap"><b>Boşluk:</b> Alıcıların kaynak arama takvimi, hedef ambalaj fiyatı ve münhasırlık alışkanlıkları için kaynak yok; 8–10 alıcı görüşmesiyle kapanır. Stick ambalajları için birim fiyat yayımlanmıyor. Türkiye'de çevirmeli stick mekanizması üreten bir firma doğrulanamadı. Almanya, Fransa ve diğer bazı pazarların büyüklüğü ücretli raporların arkasında.</div>
+</section>
+
+<section id="s9">
+  <h2><small>9 · Finansman ve 36 aylık model</small>Temel senaryo 2028'de işletme başabaşına gelir</h2>
+  <p>Model Aralık 2026 fiyatlarıyla (reel) kurulmuştur ve tamamı bizim tahminimizdir <span class="tag">B</span>. Gelir, KDV ve ÖTV sonrası net satıştır. Modeli hacim değil iki oran belirler: pazarlamanın net satışa oranı ve set başına dolum.</p>
+  <div class="fig"><h4>En yüksek nakit ihtiyacı</h4><p class="note">Milyon TL. <span class="tag">B</span></p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Kötümser</span><span><i style="background:var(--s1)"></i>Temel</span><span><i style="background:var(--s3)"></i>İyimser</span></div>
+    <div class="bars" id="c-nakit"></div>
+    <p class="src">USD karşılıkları 50,75 kuruyla. Makro varsayımlar: <a href="https://www.alomaliye.com/2026/11/12/tcmbnin-yil-sonu-enflasyon-tahmini-yuzde-29-5/">TCMB Enflasyon Raporu 2026-IV</a>, <a href="https://www.hisse.net/haber/tcmb-anketi-aciklandi-enflasyon-ve-dolar-tahmini-yukseldi-106930">Piyasa Katılımcıları Anketi, 13.11.2026</a>.</p></div>
+  <div class="fig"><h4>Yıllık işletme başabaşı ve 2028 set satışı varsayımı</h4><p class="note">Set / yıl. Kötümser senaryoda başabaş yok: set başına pazarlama sonrası katkı negatif. <span class="tag">B</span></p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Başabaş eşiği</span><span><i style="background:var(--s1)"></i>2028 set satışı varsayımı</span></div>
+    <div class="bars" id="c-basabas"></div>
+    <p class="src">Temel: set başına 0,92 dolumla; 2028'de aşılır. İyimser: set başına 1,35 dolumla; 2027'de yaklaşılır.</p></div>
+  <div class="fig"><h4>Net gelir, senaryo ve yıla göre</h4><p class="note">Milyon TL, KDV ve ÖTV sonrası. <span class="tag">B</span></p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Kötümser</span><span><i style="background:var(--s1)"></i>Temel</span><span><i style="background:var(--s3)"></i>İyimser</span></div>
+    <div class="bars" id="c-gelir"></div></div>
+  <div class="fig"><h4>Brüt kâr, senaryo ve yıla göre</h4><p class="note">Milyon TL, ürün maliyeti sonrası. <span class="tag">B</span></p>
+    <div class="legend"><span><i style="background:var(--s2)"></i>Kötümser</span><span><i style="background:var(--s1)"></i>Temel</span><span><i style="background:var(--s3)"></i>İyimser</span></div>
+    <div class="bars" id="c-brut"></div>
+    <p class="src">Çapalar: alıcı başı yılda ~3 güneş ürünü (<a href="https://www.circana.com/post/skin-health-and-wellness-trends-drive-global-growth-in-year-round-spf-use-says-circana">Circana, 22.06.2026</a>); reklam getirisi ve iade (<a href="https://foundrycro.com/blog/dtc-beauty-marketing-benchmarks-2026/">Foundry CRO</a>); stok devri (<a href="https://eightx.co/blog/beauty-brand-unit-economics">Eightx</a>).</p></div>
+
+  <h3>İşletme sonucu ve birikimli nakit</h3>
+  <div class="scroll"><table>
+    <tr><th>Sonuç, mn TL (bin USD) <span class="tag">B</span></th><th>Senaryo</th><th>2027</th><th>2028</th><th>2029</th></tr>
+    <tr><td rowspan="3"><b>İşletme sonucu</b><br><span class="sub">kanal, pazarlama, sabit gider sonrası; B2B dahil</span></td><td>Kötümser</td><td>−0,66 (−13)</td><td>−1,49 (−29)</td><td>−2,37 (−47)</td></tr>
+    <tr><td>Temel</td><td>−0,41 (−8)</td><td>+0,14 (+3)</td><td>+2,51 (+49)</td></tr>
+    <tr><td>İyimser</td><td>+0,93 (+18)</td><td>+10,58 (+208)</td><td>+26,19 (+516)</td></tr>
+    <tr><td rowspan="3"><b>Yıl sonu birikimli nakit</b></td><td>Kötümser</td><td>−4,26 (−84)</td><td>−6,19 (−122)</td><td>−9,04 (−178)</td></tr>
+    <tr><td>Temel</td><td>−2,98 (−59)</td><td>−5,40 (−106)</td><td>−5,20 (−103)</td></tr>
+    <tr><td>İyimser</td><td>−0,87 (−17)</td><td>+6,49 (+128)</td><td>+28,34 (+558)</td></tr>
+  </table></div>
+  <div class="scroll"><table>
+    <tr><th>Özet gösterge <span class="tag">B</span></th><th>Kötümser</th><th>Temel</th><th>İyimser</th></tr>
+    <tr><td>En yüksek nakit ihtiyacı</td><td>4,3 mn TL (84.000 USD), 2027 sonunda durulursa; sürdürülürse 9,0 mn TL (178.000 USD)</td><td>~6,0 mn TL (118.000 USD), 2029 baharında stok dahil</td><td>~2,5 mn TL (49.000 USD), 2027 ortasında</td></tr>
+    <tr><td>Yıllık işletme başabaşı</td><td>Yok</td><td>~9.400 set</td><td>~4.700 set</td></tr>
+    <tr><td>Birikimli yatırımın geri dönüşü</td><td>Yok</td><td>36 ayın ötesinde (2030–2031)</td><td>~20. ay (2028 ortası)</td></tr>
+    <tr><td>Pazar payı sınaması, 2028</td><td>—</td><td>Raf satışı ~360.000 USD; Türkiye pazarının ~%0,6'sı</td><td>~929.000 USD; ~%1,5'i</td></tr>
+  </table></div>
+  <p><b>Üç sonuç.</b> Kötümser senaryoda pazarlama %40 iken katkı marjı yaklaşık %32'dir; satış arttıkça zarar büyür. Doğru karar 2027 sonunda durmak ve ambalajı lisansa çevirmektir. Temel senaryo 2028'de işletme başabaşına gelir ama tek seferlik yatırımı 36 ayda geri ödemez; değer 2029 sonrası dolum tabanında ve B2B'de birikir. ÖTV matrahı lehte sonuçlanırsa bütün senaryolar iyileşir; bu, modelin en ucuz netleştirilecek belirsizliğidir.</p>
+
+  <h3>Model varsayımları</h3>
+  <div class="scroll"><table>
+    <tr><th>Varsayım <span class="tag">B</span></th><th>Kötümser</th><th>Temel</th><th>İyimser</th></tr>
+    <tr><td>Set / dolum fiyatı (KDV dahil)</td><td>990 / 590 TL</td><td>1.190 / 690 TL</td><td>1.290 / 790 TL</td></tr>
+    <tr><td>Net satış, set / dolum</td><td>688 / 410 TL</td><td>826 / 479 TL</td><td>896 / 549 TL</td></tr>
+    <tr><td>Set satışı 2027 / 2028 / 2029</td><td>800 / 4.000 / 7.000</td><td>2.000 / 10.000 / 20.000</td><td>3.000 / 20.000 / 40.000</td></tr>
+    <tr><td>Dolum: o yılın seti başına / önceki yılların seti başına</td><td>0,4 / 0,3</td><td>0,8 / 0,6</td><td>1,2 / 1,0</td></tr>
+    <tr><td>Kanal maliyeti / raf fiyatı</td><td>%26</td><td>%20</td><td>%15</td></tr>
+    <tr><td>Ürün maliyeti, set / dolum</td><td>203 / 147 TL</td><td>160 / 117 TL</td><td>117 / 86 TL</td></tr>
+    <tr><td>Pazarlama / net satış</td><td>%40</td><td>%30</td><td>%25</td></tr>
+    <tr><td>Sabit gider 2027 / 2028 / 2029 (mn TL)</td><td>0,6 / 1,2 / 1,8</td><td>0,9 / 2,4 / 3,6</td><td>0,9 / 3,0 / 6,0</td></tr>
+    <tr><td>Tek seferlik 2027 (FM, pilot kalıp, test, kuruluş; mn TL)</td><td>3,50</td><td>2,44</td><td>1,69</td></tr>
+    <tr><td>Tek seferlik 2028 / 2029 (mn TL); çelik kalıp ~40.000 USD</td><td>0 / 0</td><td>2,03 / 1,50</td><td>2,53 / 3,30</td></tr>
+    <tr><td>B2B ambalaj katkısı (adet × 0,25–0,30 USD)</td><td>Yok</td><td>2029: 50.000 adet</td><td>2028: 50.000; 2029: 200.000 adet</td></tr>
+    <tr><td>Yıl sonu stok / yıllık ürün maliyeti</td><td>%50</td><td>%25</td><td>%17</td></tr>
+  </table></div>
+  <p class="sub">Makro: TÜFE 2027 sonu ~%30 / ~%24 / %21; USD/TL 2027 sonu 65+ / ~61 (anket: 60,77) / 58–60; politika faizi %36 (Aralık 2026) <span class="tag">Ö</span>.</p>
+
+  <h3>Finansman kaynakları</h3>
+  <div class="call"><b>Üç uygunluk uyarısı.</b> KOSGEB İş Geliştirme hibe değil, <b>geri ödemeli</b> faizsiz borçtur ve <b>imalat (NACE C) kodu</b>, sıfır–üç yaşında şirket ve girişimcinin en az %50 payını ister; üretimi dışarıya yaptıran bir marka şirketi dışarıda kalabilir. TÜBİTAK BiGG, <b>başka şirkette ortak olan</b> kurucuya kapalıdır. Tasarımcı şirketi desteği dahil ihracat destekleri fatura ödendikten sonra gelir; şahıs şirketi yararlanamaz.</div>
+  <div class="scroll"><table>
+    <tr><th>Kaynak</th><th>Tutar</th><th>Niteliği</th><th>Wedge'e uygunluk <span class="tag">B</span></th><th>Tür</th></tr>
+    <tr><td><a href="https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf">KOSGEB İş Geliştirme</a></td><td>2.250.000 TL (≈44.300 USD); %80</td><td><b>Geri ödemeli</b>, faizsiz; ilk taksit proje bitiminden 12 ay sonra; teminat şart</td><td>Kalıp, test, tasarım, FM için ana araç; NACE C şartı</td><td>Ö</td></tr>
+    <tr><td><a href="https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/AR-GE%20UR-GE/2025/Ar-Ge_%C3%9Cr-Ge_ve_%C4%B0novasyon_Destek_Program%C4%B1_Uygulama_Esaslar%C4%B1.pdf">KOSGEB Ar-Ge Ür-Ge</a></td><td>Proje 1.100.000 TL; kalıp ve malzeme 200.000 hibe + 300.000 geri ödemeli; FM 100.000; test 100.000</td><td>Hibe ağırlıklı</td><td>Küçük ama gerçek hibe</td><td>Ö</td></tr>
+    <tr><td><a href="https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/%C4%B0sletme%20Gelistirme%20Destek%20Program%C4%B1/2026/I%CC%87s%CC%A7letme_Gelis%CC%A7tirme_Destek_Program%C4%B1_Uygulama_Esaslar%C4%B1_22.pdf">KOSGEB İşletme Geliştirme</a></td><td>Test 200.000; FM 100.000; belgelendirme 200.000 TL; %60</td><td>Hibe</td><td>Kayıtlı her KOBİ</td><td>Ö</td></tr>
+    <tr><td><a href="https://tubitak.gov.tr/sites/default/files/2026-07/1507_KOBI_Ar-Ge_Baslangic_Destek_Programlari_2026-2_Proje_Cagri_Metni_13.07.2026_v2.pdf">TÜBİTAK 1507</a></td><td>%75'e kadar hibe; 18 ay; bütçe tavanı teyitsiz</td><td>Hibe</td><td>Ar-Ge kısmı için; kalıp yatırımı ağırlıklı proje reddedilir</td><td>Ö</td></tr>
+    <tr><td><a href="https://tubitak.gov.tr/sites/default/files/2026-09/1812-2026-2_Cagri_Duyurusu_v2.pdf">TÜBİTAK BiGG</a></td><td>1.350.000 TL karşılığı %3 pay</td><td>Öz sermaye</td><td><b>Stüdyo sahibi başvuramaz</b>; şirket ortaklığı olmayan kurucu gerekir</td><td>Ö</td></tr>
+    <tr><td><a href="https://assets.kpmg.com/content/dam/kpmgsites/tr/pdf/2026/06/turkish-startup-investments-q1-2026.pdf">Melek ya da tohum öncesi</a></td><td>100.000–300.000 USD karşılığı %10–20</td><td>Öz sermaye</td><td>Temel senaryonun açığını kapatır</td><td>B</td></tr>
+    <tr><td><a href="https://www.capital.com.tr/sirket-panosu/sirket-panosu-haberleri/turkiye-girisim-ekosistemi-ilk-yarida-172-milyon-dolar-yatirim-aldi">Paya dayalı kitle fonlaması</a></td><td>Tur başı ortalama ~250.000 USD (2026 ilk yarı, 11 tur)</td><td>Öz sermaye; anonim şirket gerekir</td><td>Yazılım dışı işi fonlayan tek görünür kanal</td><td>Y</td></tr>
+    <tr><td><a href="https://www.alomaliye.com/2026/06/04/tobb-nefes-kredisi-8-haziranda-yeniden-basliyor/?noamp=mobile">Kefaletli banka kredisi</a></td><td>Firma başı 3 mn TL'ye kadar; faiz %34–36</td><td>Borç</td><td>Yalnız altı aydan kısa dönen stok için</td><td>Y</td></tr>
+    <tr><td><a href="https://www.tcf.team/blog/q1-2026-crowdfunding-report">Ödül bazlı kitle fonlaması</a></td><td>Başarılı Kickstarter medyanı 7.060 USD (2026 1. çeyrek)</td><td>Ön satış</td><td>Türkiye'den açılamaz; finansman değil</td><td>Y</td></tr>
+  </table></div>
+  <h3>Temel senaryo için önerilen karışım <span class="tag">B</span></h3>
+  <div class="tiles">
+    <div class="tile"><b>~1,0 mn TL</b><span>Kurucu sermayesi.</span></div>
+    <div class="tile"><b>~2,0 mn TL</b><span>KOSGEB İş Geliştirme (borç olarak modellenir).</span></div>
+    <div class="tile"><b>~0,4 mn TL</b><span>KOSGEB hibeleri.</span></div>
+    <div class="tile"><b style="font-size:22px">~2,5–3,0 mn TL</b><span>Melek ya da kitle fonlaması (yaklaşık 50.000–60.000 USD).</span></div>
+  </div>
+  <p>Sabit TL tavanlar hızla erir: 2,25 milyon TL bugün yaklaşık 44.000 USD, beklenen 60,77 kurunda yaklaşık 37.000 USD eder; erken başvurmak ve erken harcamak gerekir. Türkiye'de açıklanmış koşullarla bir güzellik ya da tüketici markası turu bulunamadı; 2026'nın ilk yarısında 87 turun toplam 172 milyon USD'sinin 111,4 milyonu oyuna gitti (<a href="https://www.dailysabah.com/business/tech/turkiye-attracts-172-million-in-startup-funding-in-h1/amp">Daily Sabah, 10.07.2026</a>).</p>
+  <div class="gap"><b>Boşluk:</b> Türkiye'ye özgü edinme maliyeti, tekrar alım ve iade verisi; küçük güzellik girişimlerinin başabaş süreleri; ürün sorumluluk sigortası primi. TÜBİTAK 1507 bütçe tavanı teyitsiz. NACE kodu şirket kurulmadan KOSGEB ile teyit edilmeli.</div>
+</section>
+
+<section id="s10">
+  <h2><small>10 · Aşama kapıları, KPI ağacı, ilk 90 gün</small>Büyük harcama ölçülmüş bir sayıya bağlanır</h2>
+  <p>Eşikler bizim önerimizdir <span class="tag">B</span> ve pilot verisiyle güncellenmelidir.</p>
+  <div class="steps">
+    <div class="step"><b>K0 · Mart 2027</b><div><h4>Pilot kalıp</h4><p><b>Geçme ölçütü:</b> serbestlik görüşünde engel yok; tasarım başvuruları yapıldı; 3 kalıp ve 3 fason teklifi; ≥300 ücretli ön kayıt; ÖTV görüşü yazılı.</p><p><b>Geçilmezse:</b> kalıp yok; yalnız B2B lisans dosyası.</p></div></div>
+    <div class="step"><b>K1 · Eylül 2027</b><div><h4>Pilot satış</h4><p><b>Geçme ölçütü:</b> in vivo SPF hedefte; 12 hafta stabilite ve sıcak araba testi geçti; ÜTS bildirimi tamam.</p><p><b>Geçilmezse:</b> formül ya da fasoncu değişir; sezon kış pilotuna kayar.</p></div></div>
+    <div class="step"><b>K2 · Kasım 2027</b><div><h4>Çelik kalıp</h4><p><b>Geçme ölçütü:</b> ≥1.500 set satıldı; ilk 4 ayda set başına ≥0,5 dolum; edinme maliyeti ≤ ilk sipariş katkısı; sızıntı ve arıza şikâyeti ≤%2.</p><p><b>Geçilmezse:</b> pilot kalıpla ikinci sezon ya da lisans.</p></div></div>
+    <div class="step"><b>K3 · Eylül 2028</b><div><h4>Zincir ve ihracat</h4><p><b>Geçme ölçütü:</b> 12 ayda set başına ≥0,8 dolum; pazarlama sonrası katkı pozitif; en az 1 B2B niyet mektubu.</p><p><b>Geçilmezse:</b> yalnız doğrudan satış ve B2B; zincir ertelenir.</p></div></div>
+  </div>
+
+  <h3>KPI ağacı</h3>
+  <div class="scroll"><table>
+    <tr><th>Dal</th><th>Gösterge</th><th>Temel hedef <span class="tag">B</span></th><th>Kıyas</th></tr>
+    <tr><td><b>Kuzey yıldızı</b></td><td>Set başına yıllık dolum</td><td>≥0,8</td><td>ABD'de alıcı başı yılda ~3 güneş ürünü (<a href="https://www.circana.com/post/skin-health-and-wellness-trends-drive-global-growth-in-year-round-spf-use-says-circana">Circana</a>)</td></tr>
+    <tr><td>Edinme</td><td>Ziyaretçi → kayıt; kayıt → ödeme</td><td>≥%10; ≥%10–20</td><td>%5–10; %5–25 (<a href="https://www.seedprod.com/coming-soon-page-conversion-rate/">SeedProd</a>)</td></tr>
+    <tr><td>Edinme</td><td>Edinme maliyeti / ilk sipariş katkısı</td><td>≤1,0</td><td>ABD güzellik: 35–120 USD (<a href="https://eightx.co/blog/beauty-brand-unit-economics">Eightx</a>)</td></tr>
+    <tr><td>Birim ekonomi</td><td>Paket payı (siparişlerin yüzdesi)</td><td>≥%40</td><td>Boşluk</td></tr>
+    <tr><td>Birim ekonomi</td><td>Kendi site payı (dolum satışında)</td><td>≥%60</td><td>Boşluk</td></tr>
+    <tr><td>Tekrar</td><td>180 günde yeniden sipariş</td><td>≥%25</td><td>%17, sağlık ve güzellik (<a href="https://useamp.com/benchmarks/beauty">Amp</a>)</td></tr>
+    <tr><td>Kalite</td><td>İade oranı; sızıntı şikâyeti</td><td>≤%7; ≤%2</td><td>Güzellikte %4–10 (<a href="https://foundrycro.com/blog/dtc-beauty-marketing-benchmarks-2026/">Foundry CRO</a>)</td></tr>
+    <tr><td>Güven</td><td>Test dosyası sayfası tarama oranı</td><td>İzlenir</td><td>Boşluk</td></tr>
+    <tr><td>B2B</td><td>Numune kiti → görüşme → niyet mektubu</td><td>20 → 8 → 1</td><td>Boşluk</td></tr>
+    <tr><td>Nakit</td><td>Stok devri</td><td>≥4 kat</td><td>2–6 kat (<a href="https://eightx.co/blog/beauty-brand-unit-economics">Eightx</a>)</td></tr>
+  </table></div>
+
+  <h3>İlk 90 gün, hafta hafta</h3>
+  <div class="scroll"><table>
+    <tr><th>Hafta</th><th>Tarih</th><th>Eylem</th><th>Çıktı</th></tr>
+    <tr><td>1</td><td>2–8 Aralık 2026</td><td>Yayımlanan model ve raporları satır satır oku; açıklananların listesini çıkar; kanıtları arşivle; arayüz ayrıntısına yayın yasağı koy</td><td>Açıklama envanteri</td></tr>
+    <tr><td>2</td><td>9–15 Aralık</td><td>Patent vekili seç; serbestlik ve sicil taraması siparişi (Cosmogen, Asquan, Quadpack, Berry; EP'lerin TR geçerliliği)</td><td>Vekil sözleşmesi</td></tr>
+    <tr><td>3</td><td>16–22 Aralık</td><td>Mali müşavirle ÖTV mükellefi, matrah, NACE kodu ve şirket türü görüşmesi; 2027 asgari ücret kararını izle</td><td>Yazılı görüş</td></tr>
+    <tr><td>4</td><td>23–29 Aralık</td><td>Rakip numuneleri satın al; söküm ve tartım; yerli stick'lerin üretici satırlarını listele</td><td>Söküm raporu, fasoncu listesi</td></tr>
+    <tr><td>5</td><td>30 Aralık – 5 Ocak 2027</td><td>Türkiye çoklu tasarım başvurusunu hazırla ve ver; AB başvuru dosyasını hazırla</td><td>Başvuru numarası</td></tr>
+    <tr><td>6</td><td>6–12 Ocak</td><td>Aynı teklif dosyasıyla 3 Türk kalıpçı (ve kıyas için Çin) teklifi; çelik, göz sayısı, ömür, T1 tarihi, mülkiyet sorulur</td><td>3+ teklif</td></tr>
+    <tr><td>7</td><td>13–19 Ocak</td><td>3 fasoncu görüşmesi: kg fiyatı, dolum ücreti, sıcak dolum hattı, formül mülkiyeti, mevcut SPF raporu</td><td>Karşılaştırma tablosu</td></tr>
+    <tr><td>8</td><td>20–26 Ocak</td><td>Limited şirket kuruluşu; KOSGEB kaydı ve girişimcilik eğitimi; AB tasarım başvurusu</td><td>Şirket, başvuru numarası</td></tr>
+    <tr><td>9</td><td>27 Ocak – 2 Şubat</td><td>Bekleme listesi sayfası ve üç mesaj sayfası yayında; topluluklara elle erişim başlar</td><td>İlk dönüşüm verisi</td></tr>
+    <tr><td>10</td><td>3–9 Şubat</td><td>Paris Packaging Week ziyareti (3–4 Şubat); rakip stantları, fiyat ve asgari sipariş notları</td><td>Rakip dosyası</td></tr>
+    <tr><td>11</td><td>10–16 Şubat</td><td>Dolum mimarisi kararı (söküm + serbestlik görüşü); arayüz için başvuru taslağı</td><td>Mimari kararı (yayımlanmaz)</td></tr>
+    <tr><td>12</td><td>17–23 Şubat</td><td>Marka adı araştırması; laboratuvar teklifleri (SPF, UVA, stabilite); ücretli ön kayıt açılır</td><td>Ad kısa listesi, test bütçesi</td></tr>
+    <tr><td>13</td><td>24 Şubat – 2 Mart</td><td>K0 değerlendirmesi; finansman dosyası (KOSGEB, melek); Cosmopack ziyaret planı</td><td>Git / gitme kararı</td></tr>
+  </table></div>
+  <div class="gap"><b>Boşluk:</b> Paket payı, kendi site payı, test dosyası tarama oranı ve B2B dönüşüm hunisi için yayımlanmış kıyas yok; hedefler pilotla sınanır.</div>
+</section>
+
+<section id="s11">
+  <h2><small>11 · Riskler ve açık boşluklar</small>İki risk en üstte: dolum oranı ve pazarlama maliyeti</h2>
+  <p>Olasılık ve etki puanları bizim yargımızdır (1 düşük, 5 yüksek) <span class="tag">B</span>.</p>
+  <div class="fig"><h4>Risk puanı</h4><p class="note">Olasılık × etki, en çok 25. Parantez içindeki numara rapordaki sıra numarasıdır. Çubuğa dokunun: azaltma önlemi.</p><div class="bars" id="c-risk"></div>
+    <p class="src">Dayanak: yeniden doldurulabilir cilt bakımı kullanan %23,4 (<a href="https://cosmeticsbusiness.com/fewer-than-24-of-consumers-use-refillable-skin-care-study-finds-209370">Cosmetics Business</a>); 20 üründen 16'sı SPF iddiasını tutturamadı (<a href="https://www.choice.com.au/health-and-body/beauty-and-personal-care/skin-care-and-cosmetics/articles/sunscreen-test">CHOICE</a>); <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5489936">Pharmaceutics 2017</a>; <a href="https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf">KOSGEB Yönerge Rev.16</a>; <a href="https://recyclass.eu/wp-content/uploads/2026/04/RecyClass-DfR-Guidelines-Natural-and-white-PP-containers.pdf">RecyClass</a>.</p></div>
+  <h3>Hâlâ açık boşluklar</h3>
+  <div class="scroll"><table>
+    <tr><th>Açık boşluk</th><th>Neden önemli</th><th>Nasıl kapanır</th></tr>
+    <tr><td>Türk fason stick fiyatı (kg, dolum ücreti, asgari miktar)</td><td>Ürün maliyetinin tamamı Çin çapalı</td><td>3 fasoncu teklifi</td></tr>
+    <tr><td>Türk kalıp teklifi, süre ve ödeme planı</td><td>Tek çapa bir blog</td><td>3 kalıpçı teklifi; UKUB ve PAGEV listeleri</td></tr>
+    <tr><td>ÖTV mükellefi ve matrahı (fason modelde)</td><td>Net geliri en çok oynatan kalem</td><td>Mali müşavir; özelge</td></tr>
+    <tr><td>Rakiplerin patent numaraları; EP'lerin TR geçerliliği</td><td>Kalıp öncesi hukuki risk</td><td>Espacenet, EP sicili, TÜRKPATENT; vekil</td></tr>
+    <tr><td>Tasarım ve marka sicil taramaları</td><td>Hiçbiri yapılamadı</td><td>DesignView, TMview, TÜRKPATENT</td></tr>
+    <tr><td>Türkiye'de edinme maliyeti, iade ve dolum oranı</td><td>Modelin iki ana oranı</td><td>Pilot ölçümü</td></tr>
+    <tr><td>Zincir ve e-eczane ticari koşulları</td><td>Kanal sırası</td><td>Kategori alıcıları, distribütör</td></tr>
+    <tr><td>PP ile UV filtresi uyumu</td><td>Mekanizmanın güvenilirliği</td><td>Gerçek parça ve formülle test</td></tr>
+    <tr><td>Tık başına cilde geçen gram</td><td>Doz iddiasının temeli</td><td>Laboratuvar tartımı, kullanıcı testi</td></tr>
+    <tr><td>2026 güncel destek tavanları; hedef ülke ve fuar listeleri</td><td>Bütçe</td><td>İKMİB devlet yardımları masası</td></tr>
+    <tr><td>Hukuki metinlerin birincil teyidi (SMK 57, 69, 84; "50+" eşiği; PPWR)</td><td>İkincil kaynaklardan okundu</td><td>Vekil ve mevzuat danışmanı</td></tr>
+    <tr><td>Türk laboratuvarında in vivo SPF paneli ve fiyatı</td><td>Test bütçesi ve süresi</td><td>SGS, Eurofins, Intertek, MassLab teklifleri</td></tr>
+  </table></div>
+</section>
+
+<section id="sonuc">
+  <h2><small>Sonuç</small>Daha küçük ama daha keskin bir iş</h2>
+  <p>Vergiler ve kanal maliyetleri eklendiğinde kendi marka, tek başına kalıbı 36 ayda geri ödemez; rakip kataloglar da "doldurulabilir stick"i sıradanlaştırmıştır. Buna karşılık üç şey Wedge'e aittir ve hâlâ boştur: Türkiye rafında 30 ml'lik orta fiyatlı bir stick, sayılabilir doz ve yerel üretilen, hakları tescilli bir ambalaj.</p>
+  <p>Stick'in bilinen zaafı az sürülmesidir; tık bunu sayılabilir kılar. Bu iddia tartımla kanıtlanırsa hem tüketiciye hem ambalaj alıcısına söylenecek tek cümledir.</p>
+  <div class="call"><b>Önümüzdeki 90 günün işi satış değil, dört belirsizliği ucuza kapatmak:</b> neyin açıklandığı ve neyin hâlâ korunabildiği; ÖTV'nin kimden ve hangi fiyat üzerinden doğduğu; Türk kalıp ve fason fiyatı; ve 300 kişinin depozito ödeyip ödemeyeceği. Bunların hiçbiri kalıp parası gerektirmez. Dördü de olumlu çıkarsa pilot kalıp açılır; çıkmazsa aynı dosya, tescil numaralarıyla birlikte, bir lisans teklifine dönüşür. İki yolda da en değerli varlık henüz yayımlanmamış olandır; o yüzden başvuru yapılana kadar yayımlanmamalıdır.</div>
+</section>
+
+<footer>
+  <p><b>Yöntem ve uyarı.</b> İkinci tur araştırma 2 Aralık 2026'da açık kaynaklardan derlendi. Hiçbir tedarikçi aranmadı; firma yetenekleri kendi beyanlarıdır. Tahminler ve boşluklar metinde işaretlidir; yatırım kararından önce gerçek tekliflerle ve uzman görüşüyle doğrulanmalıdır. Bu sayfa hukuki, mali ya da vergi danışmanlığı değildir. Dolum arayüzünün Wedge'e özgü ayrıntıları bilerek yer almaz.</p>
+  <p>Wedge · gelişmiş strateji ve ürün geliştirme raporu · <a href="../">İlk rapor: pazar araştırması</a></p>
+</footer>
+</div>
+<div id="tip"></div>
+<script>
+const tip = document.getElementById('tip');
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const p = ev.touches ? ev.touches[0] : ev, w = tip.offsetWidth;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, p.clientX + 12)) + 'px';
+  tip.style.top = Math.max(8, p.clientY - tip.offsetHeight - 12) + 'px';
+}
+const fmt = (v, d) => v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+// rows: {l: etiket, s: alt etiket, v: değer | lo/hi: aralık, c: renk değişkeni, t: ipucu}
+function bars(id, rows, o) {
+  const el = document.getElementById(id), max = o.max || Math.max(...rows.map((r) => r.hi ?? r.v)) * 1.02, d = o.d ?? 1;
+  rows.forEach((r) => {
+    const row = document.createElement('div'); row.className = 'row';
+    const lo = r.lo ?? 0, hi = r.hi ?? r.v, left = lo / max * 100, width = Math.max((hi - lo) / max * 100, 0.6);
+    const text = r.lo != null ? fmt(r.lo, d) + '–' + fmt(r.hi, d) : fmt(r.v, d);
+    const end = left + width, inside = end > 78;
+    row.innerHTML = '<div class="lb">' + r.l + (r.s ? '<em>' + r.s + '</em>' : '') + '</div><div class="trk"><div class="bar' + (r.lo != null ? ' rng' : '') +
+      '" style="left:' + left + '%;width:' + width + '%;background:var(--' + (r.c || 's1') + ')"></div><span class="val" style="' +
+      (inside ? 'right:' + (100 - end) + '%;padding:0 7px 0 0;color:#fff;font-weight:600' : 'left:' + end + '%') + '">' + text + (o.unit ? ' ' + o.unit : '') + '</span></div>';
+    const html = '<b>' + r.l + '</b><br>' + text + (o.unit ? ' ' + o.unit : '') + (r.t ? '<br>' + r.t : '');
+    row.addEventListener('pointermove', (e) => showTip(e, html));
+    row.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
+    row.addEventListener('click', (e) => showTip(e, html));
+    el.appendChild(row);
+  });
+}
+bars('c-segment', [
+  { l: 'Koşu ve dayanıklılık sporu', s: 'İstanbul Maratonu katılımcısı · 01.11.2026', v: 46, c: 's2', t: '~46.000 katılımcı · öncelik 1' },
+  { l: 'Kayak: Erciyes', s: 'ziyaret · karşı sezon', v: 3300, c: 's2', t: '~3,3 mn ziyaret (işletmeci verisi) · öncelik 1' },
+  { l: 'Kayak: Uludağ', s: 'ziyaret · karşı sezon', v: 1400, c: 's2', t: '~1,4 mn ziyaret · öncelik 1' },
+  { l: 'Tekne ve marina', s: 'kayıtlı tekne', v: 135, t: '~135.000 kayıtlı tekne; 25.000–28.000 bağlama yeri (Ö/Y) · öncelik 2' },
+  { l: 'Küçük çocuk ebeveynleri', s: 'öğrenci · okul öncesi + ilkokul, 2025–26', v: 7150, t: '7,15 mn öğrenci · öncelik 3' },
+  { l: 'Yabancı ziyaretçi', s: 'yabancı giriş · 2025', v: 52800, t: '52,8 mn yabancı giriş · öncelik 3' },
+  { l: 'Motokurye (B2B)', s: 'belgeli kurye', v: 72, t: '72.000 belgeli; ~1 mn tahmin (Ö/Y) · öncelik 4' },
+], { unit: 'bin', d: 0 });
+bars('c-fiyat', [
+  { l: 'Başlangıç seti', s: 'gövde + 1 dolum · 1.190 TL · 30 ml', v: 39.7, c: 's2', t: 'Aralık 990–1.290 TL · yerli üst bandı, ithalin altı' },
+  { l: 'Tek dolum', s: '690 TL · 30 ml', v: 23.0, c: 's2', t: 'Aralık 590–790 TL · setin %58\'i' },
+  { l: 'İkili dolum', s: '1.290 TL · 60 ml', v: 21.5, c: 's2', t: 'Ayrı alıma göre −%7' },
+  { l: 'Sezon paketi', s: 'set + 2 dolum · 2.290 TL · 90 ml', v: 25.4, c: 's2', t: 'Ayrı alıma göre −%11' },
+  { l: 'Aile paketi', s: '2 set + 4 dolum · 4.390 TL · 180 ml', v: 24.4, c: 's2', t: 'Ayrı alıma göre −%15' },
+  { l: 'Yerli stick\'ler', s: 'TL/g · 270–750 TL · 15–20 g', lo: 16, hi: 42, t: '02.12.2026 raf fiyatı (Ö)' },
+  { l: 'İthal ve Kore', s: 'TL/g · 720–1.700 TL · 10–30 g', lo: 29, hi: 159, t: '02.12.2026 raf fiyatı (Ö)' },
+], { unit: 'TL', d: 1, max: 165 });
+bars('c-model', [
+  { l: 'Kendi marka, doğrudan ve pazaryeri', s: '2027 pilotu', v: 3.55, c: 's2', t: 'Sermaye 3 · gelire süre 4 · marj 5 · FM 3 · uygunluk 3 · risk 3' },
+  { l: 'B2B lisans', s: 'kalıbı lisans alan öder', v: 3.30, t: 'Sermaye 5 · gelire süre 2 · marj 1 · FM 5 · uygunluk 4 · risk 3' },
+  { l: 'Özel marka / anahtar teslim', s: 'fasoncuyla · 2028', v: 3.15, c: 's2', t: 'Sermaye 3 · gelire süre 3 · marj 3 · FM 4 · uygunluk 3 · risk 3' },
+  { l: 'B2B ambalaj tedariki', s: 'kalıp bizde', v: 2.80, t: 'Sermaye 2 · gelire süre 2 · marj 3 · FM 4 · uygunluk 3 · risk 3' },
+  { l: 'Kendi marka, zincir perakende', v: 2.00, t: 'Sermaye 1 · gelire süre 2 · marj 3 · FM 2 · uygunluk 2 · risk 2' },
+], { unit: '', d: 2, max: 5 });
+bars('c-doz', [
+  { l: 'Stick', s: 'ölçülen uygulama', v: 0.35, c: 's2', t: 'Geometrik ortalama, 52 kişi' },
+  { l: 'Losyon', s: 'ölçülen uygulama', v: 1.1 },
+  { l: 'Sprey', s: 'ölçülen uygulama', v: 1.6 },
+  { l: 'Hedef', s: 'SPF testindeki uygulama miktarı', v: 2, c: 's3', t: 'Tam yüz için 0,76 g ≈ 3 tık' },
+], { unit: 'mg/cm²', d: 2, max: 2.05 });
+bars('c-katki', [
+  { l: 'Set', s: 'Trendyol · raf 1.190 TL', v: 353, t: '7,0 USD · raf fiyatının %30\'u' },
+  { l: 'Set', s: 'kendi site · raf 1.190 TL', v: 555, c: 's3', t: '10,9 USD · raf fiyatının %47\'si' },
+  { l: 'Dolum', s: 'Trendyol · raf 690 TL', v: 142, t: '2,8 USD · raf fiyatının %21\'i' },
+  { l: 'Dolum', s: 'kendi site · raf 690 TL', v: 267, c: 's3', t: '5,3 USD · raf fiyatının %39\'u' },
+  { l: 'Sezon paketi', s: 'kendi site · raf 2.290 TL', v: 1053, c: 's3', t: '20,7 USD · raf fiyatının %46\'sı' },
+], { unit: 'TL', d: 0, max: 1150 });
+bars('c-pay', [
+  { l: 'Set', s: 'Trendyol', v: 30, t: '353 TL / 1.190 TL' },
+  { l: 'Set', s: 'kendi site', v: 47, c: 's3', t: '555 TL / 1.190 TL' },
+  { l: 'Dolum', s: 'Trendyol', v: 21, t: '142 TL / 690 TL' },
+  { l: 'Dolum', s: 'kendi site', v: 39, c: 's3', t: '267 TL / 690 TL' },
+  { l: 'Sezon paketi', s: 'kendi site', v: 46, c: 's3', t: '1.053 TL / 2.290 TL' },
+], { unit: '%', d: 0, max: 60 });
+bars('c-nakit', [
+  { l: 'Kötümser', s: '2027 sonunda durulursa', v: 4.3, c: 's2', t: '84.000 USD' },
+  { l: 'Kötümser', s: 'sürdürülürse', v: 9.0, c: 's2', t: '178.000 USD' },
+  { l: 'Temel', s: '2029 baharında, stok dahil', v: 6.0, t: 'Yaklaşık değer · 118.000 USD' },
+  { l: 'İyimser', s: '2027 ortasında', v: 2.5, c: 's3', t: 'Yaklaşık değer · 49.000 USD' },
+], { unit: 'mn TL', d: 1, max: 10 });
+bars('c-basabas', [
+  { l: 'Kötümser', s: '2028 set satışı · başabaş yok', v: 4000, t: 'Set başına pazarlama sonrası katkı negatif' },
+  { l: 'Temel', s: 'başabaş eşiği', v: 9400, c: 's2', t: 'Yaklaşık değer · set başına 0,92 dolumla' },
+  { l: 'Temel', s: '2028 set satışı', v: 10000, t: '2027: 2.000 · 2029: 20.000' },
+  { l: 'İyimser', s: 'başabaş eşiği', v: 4700, c: 's2', t: 'Yaklaşık değer · set başına 1,35 dolumla' },
+  { l: 'İyimser', s: '2028 set satışı', v: 20000, t: '2027: 3.000 · 2029: 40.000' },
+], { unit: 'set', d: 0, max: 21000 });
+bars('c-gelir', [
+  { l: 'Kötümser 2027', v: 0.68, c: 's2', t: '13 bin USD' },
+  { l: 'Kötümser 2028', v: 3.50, c: 's2', t: '69 bin USD' },
+  { l: 'Kötümser 2029', v: 6.55, c: 's2', t: '129 bin USD' },
+  { l: 'Temel 2027', v: 2.42, t: '48 bin USD' },
+  { l: 'Temel 2028', v: 12.67, t: '250 bin USD' },
+  { l: 'Temel 2029', v: 27.65, t: '545 bin USD' },
+  { l: 'İyimser 2027', v: 4.66, c: 's3', t: '92 bin USD' },
+  { l: 'İyimser 2028', v: 32.73, c: 's3', t: '645 bin USD' },
+  { l: 'İyimser 2029', v: 74.78, c: 's3', t: '1.474 bin USD' },
+], { unit: 'mn TL', d: 2, max: 80 });
+bars('c-brut', [
+  { l: 'Kötümser 2027', v: 0.47, c: 's2', t: '9 bin USD' },
+  { l: 'Kötümser 2028', v: 2.42, c: 's2', t: '48 bin USD' },
+  { l: 'Kötümser 2029', v: 4.51, c: 's2', t: '89 bin USD' },
+  { l: 'Temel 2027', v: 1.91, t: '38 bin USD' },
+  { l: 'Temel 2028', v: 10.00, t: '197 bin USD' },
+  { l: 'Temel 2029', v: 21.73, t: '428 bin USD' },
+  { l: 'İyimser 2027', v: 4.00, c: 's3', t: '79 bin USD' },
+  { l: 'İyimser 2028', v: 28.07, c: 's3', t: '553 bin USD' },
+  { l: 'İyimser 2029', v: 64.00, c: 's3', t: '1.261 bin USD' },
+], { unit: 'mn TL', d: 2, max: 80 });
+bars('c-risk', [
+  { l: 'Dolum oranının planın altında kalması (1)', s: 'olasılık 4 × etki 5', v: 20, t: 'Azaltma: K2 kapısı; paket ve karekod kaydı' },
+  { l: 'Pazarlama maliyetinin katkıyı aşması (2)', s: '4 × 5', v: 20, t: 'Azaltma: topluluk ve etkinlik; ücretli reklamı ölçerek aç. Türkiye verisi boşluk.' },
+  { l: 'SPF iddiasının bağımsız testte tutmaması (4)', s: '3 × 5', v: 15, t: 'Azaltma: iki laboratuvar; parti bazlı yayın' },
+  { l: 'ÖTV matrahının aleyhte çıkması ya da yanlış uygulanması (3)', s: '3 × 4', v: 12, t: 'Azaltma: yazılı mali müşavir görüşü, gerekirse özelge' },
+  { l: 'Açıklama sonrası kopyalanma, özellikle Çin (6)', s: '3 × 4', v: 12, t: 'Azaltma: erken tasarım başvurusu; arayüzü yayından önce koru' },
+  { l: 'Sıcakta sızıntı, şişme, mekanizma sıkışması (7)', s: '3 × 4', v: 12, t: 'Azaltma: sıcak araba ve ısıl yaşlandırma testleri' },
+  { l: 'Sezonu kaçırmak: tek sezon = 12 ay (8)', s: '3 × 4', v: 12, t: 'Azaltma: kış pilotu; test takvimine 8 ay pay' },
+  { l: 'Numarası bulunamayan rakip patentleriyle çakışma (5)', s: '2 × 5', v: 10, t: 'Azaltma: kalıptan önce serbestlik görüşü' },
+  { l: 'KOSGEB\'e uygun olmamak: NACE, yaş, pay (9)', s: '3 × 3', v: 9, t: 'Azaltma: kuruluştan önce teyit' },
+  { l: '"Geri dönüştürülebilir" ve çevre iddialarının çürütülmesi (10)', s: '3 × 3', v: 9, t: 'Azaltma: ölçülmüş, belirli ifade; RecyClass' },
+  { l: 'Kur ve enflasyon: TL tavanların erimesi, ithal girdi (11)', s: '4 × 2', v: 8, t: 'Azaltma: erken harcama; üç ayda bir fiyat güncelleme' },
+  { l: '"Wedge" adının tescil edilememesi (12)', s: '3 × 2', v: 6, t: 'Azaltma: birleşik ya da türetilmiş marka' },
+], { unit: '', d: 0, max: 25 });
+addEventListener('scroll', () => { tip.style.opacity = 0; }, { passive: true });
+</script>
+</body>
+</html>
